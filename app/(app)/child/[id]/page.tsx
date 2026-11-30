@@ -8,6 +8,13 @@ import { approachLabel } from "@/lib/labels";
 import { getChild, getHouse, listChildren, weekPlan } from "@/lib/queries";
 import { addDays, DAY_LABELS, formatShort } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { STATIC_SITE } from "@/lib/static-site";
+
+// The public static preview builds one page per sample item. The live app stays dynamic.
+export async function generateStaticParams() {
+  if (!STATIC_SITE) return [];
+  return listChildren("fam_hale").map((child) => ({ id: child.id }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -23,7 +30,8 @@ export default async function ChildPlanPage({
 }) {
   const family = await requireFamily();
   const { id } = await params;
-  const query = await searchParams;
+  // The static preview has no query string at build time.
+  const query: Awaited<typeof searchParams> = STATIC_SITE ? {} : await searchParams;
   const child = getChild(family.id, id);
   if (!child) notFound();
   const house = getHouse(family.id);

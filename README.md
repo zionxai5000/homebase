@@ -88,3 +88,8 @@ Headings use Fredoka. Body text uses Nunito. The palette is the HomeBase green `
 ## Deploy
 
 This is a Node server, not a static export. A free Node host with a writable disk (for the SQLite file) can run `npm run build` and `npm start`. Do not deploy this prototype publicly with real family data.
+
+## Public preview (GitHub Pages)
+
+`scripts/build-pages.sh /homebase` builds a static, sample-data-only copy into `site-export/` for
+https://zionxai5000.github.io/homebase/. See `REPUBLISH.md` for publishing and for turning on auto-deploy.

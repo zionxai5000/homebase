@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import { SwRegister } from "@/components/sw-register";
+import { BUILD_STAMP, STATIC_SITE, withBase } from "@/lib/static-site";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -27,10 +28,10 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "HomeBase", statusBarStyle: "default" },
   icons: {
     icon: [
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: withBase("/icons/icon-192.png"), sizes: "192x192", type: "image/png" },
+      { url: withBase("/icons/icon-512.png"), sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/icons/icon-192.png", sizes: "192x192" }],
+    apple: [{ url: withBase("/icons/icon-192.png"), sizes: "192x192" }],
   },
 };
 
@@ -52,12 +53,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <div className="no-print border-b border-[#e6d3a1] bg-[#fff4d6] px-4 py-2 text-center text-sm text-[#1c2b22]">
           Prototype · sample family and sample lessons · not a school, and not a state record.{" "}
-          <a className="font-semibold underline underline-offset-2" href="/privacy">
+          <a className="font-semibold underline underline-offset-2" href={withBase(STATIC_SITE ? "/privacy/" : "/privacy")}>
             Privacy
           </a>
         </div>
         <SwRegister />
         {children}
+        {STATIC_SITE ? (
+          <footer className="no-print mt-auto border-t border-[#e6dccb] px-4 py-3 text-center text-xs text-[#3E5246]">
+            Public preview with sample data only. Nothing you type is saved.
+            {BUILD_STAMP ? <> · Last updated {BUILD_STAMP}</> : null}
+          </footer>
+        ) : null}
       </body>
     </html>
   );

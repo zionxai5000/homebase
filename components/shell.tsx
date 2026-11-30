@@ -23,6 +23,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { STATIC_SITE, withBase } from "@/lib/static-site";
 
 const primary = [
   { href: "/house", label: "House", icon: Home },
@@ -84,7 +85,7 @@ export function Shell({
         <div className="mt-auto px-2 pt-6">
           <p className="text-sm font-semibold">{parentName}</p>
           <p className="truncate text-xs text-white/75">{email}</p>
-          <form action="/api/auth/logout" method="post" className="mt-3">
+          <form action={STATIC_SITE ? withBase("/") : "/api/auth/logout"} method={STATIC_SITE ? "get" : "post"} className="mt-3">
             <Button type="submit" variant="secondary" className="w-full">
               Sign out
             </Button>
@@ -134,7 +135,7 @@ export function Shell({
                     {item.label}
                   </Link>
                 ))}
-                <form action="/api/auth/logout" method="post">
+                <form action={STATIC_SITE ? withBase("/") : "/api/auth/logout"} method={STATIC_SITE ? "get" : "post"}>
                   <Button type="submit" variant="outline" className="w-full">
                     Sign out
                   </Button>

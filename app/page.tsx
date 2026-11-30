@@ -3,6 +3,7 @@ import { BrandDots } from "@/components/bits";
 import { MarketingFrame } from "@/components/marketing-frame";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { STATIC_SITE, withBase } from "@/lib/static-site";
 
 const pillars = [
   {
@@ -37,7 +38,7 @@ export default function HomePage() {
           A calm place for parents who teach. Plan the week, sit down for the lesson, and keep a simple record of what your children learned.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <form action="/api/auth/demo" method="post">
+          <form action={STATIC_SITE ? withBase("/house/") : "/api/auth/demo"} method={STATIC_SITE ? "get" : "post"}>
             <Button type="submit" size="lg" variant="secondary">
               Open the sample house
             </Button>
