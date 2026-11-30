@@ -8,14 +8,6 @@ import { Badge } from "@/components/ui/badge";
 import { requireFamily } from "@/lib/auth";
 import { getChild, getLesson, latestQuiz, listChildren, weekPlan } from "@/lib/queries";
 import { focusWeekStart } from "@/lib/time";
-import { LESSONS } from "@/lib/catalog";
-import { STATIC_SITE } from "@/lib/static-site";
-
-// The public static preview builds one page per sample item. The live app stays dynamic.
-export async function generateStaticParams() {
-  if (!STATIC_SITE) return [];
-  return LESSONS.map((lesson) => ({ id: lesson.id }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -32,8 +24,7 @@ export default async function LessonPage({
 }) {
   const family = await requireFamily();
   const { id } = await params;
-  // The static preview has no query string at build time.
-  const query: Awaited<typeof searchParams> = STATIC_SITE ? {} : await searchParams;
+  const query = await searchParams;
   const lesson = getLesson(id);
   if (!lesson) notFound();
   const children = listChildren(family.id);

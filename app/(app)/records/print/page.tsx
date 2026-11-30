@@ -4,7 +4,6 @@ import { PrintButton } from "@/components/print-button";
 import { requireFamily } from "@/lib/auth";
 import { buildReportInput } from "@/lib/report";
 import { getChild, listChildren } from "@/lib/queries";
-import { STATIC_SITE } from "@/lib/static-site";
 
 export const metadata = { title: "Printable report" };
 
@@ -14,8 +13,7 @@ export default async function PrintReportPage({
   searchParams: Promise<{ child?: string }>;
 }) {
   const family = await requireFamily();
-  // The static preview has no query string at build time.
-  const query: Awaited<typeof searchParams> = STATIC_SITE ? {} : await searchParams;
+  const query = await searchParams;
   const children = listChildren(family.id);
   const child = children.find((item) => item.id === query.child) ?? children[0];
   if (!child || !getChild(family.id, child.id)) notFound();

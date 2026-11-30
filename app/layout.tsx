@@ -61,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         {STATIC_SITE ? (
           <footer className="no-print mt-auto border-t border-[#e6dccb] px-4 py-3 text-center text-xs text-[#3E5246]">
-            Public preview with sample data only. Nothing you type is saved.
+            Your house is saved only in this browser, on this device. Nothing is sent to HomeBase or anyone else.
             {BUILD_STAMP ? <> · Last updated {BUILD_STAMP}</> : null}
           </footer>
         ) : null}

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build the public GitHub Pages preview (sample data only) into ./site-export.
+# Build the browser-only HomeBase app for GitHub Pages into ./site-export.
+# Each visitor's house lives in their own browser (IndexedDB). No server, no keys, no tracking.
 # Usage: scripts/build-pages.sh [base-path]   (default /homebase)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -12,8 +13,8 @@ trap 'rm -rf "$STAGE"' EXIT
 tar -C "$ROOT" --exclude=./node_modules --exclude=./.next --exclude=./out --exclude=./site-export \
   --exclude=./.git --exclude='./data/*.db*' --exclude='./.env*' -cf - . | tar -C "$STAGE" -xf -
 cp -al "$ROOT/node_modules" "$STAGE/node_modules" 2>/dev/null || cp -a "$ROOT/node_modules" "$STAGE/node_modules"
-rm -rf "$STAGE/app/api"                       # no server on Pages
-cp "$ROOT/scripts/static/actions.ts" "$STAGE/app/actions.ts"   # client-side stand-ins
+# Run the same pages, queries and actions in the browser (SQLite in IndexedDB), no server.
+python3 "$ROOT/scripts/static/prepare.py" "$STAGE"
 
 export NEXT_PUBLIC_HOMEBASE_STATIC=1
 export NEXT_PUBLIC_BASE_PATH="$BASE"

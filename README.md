@@ -89,7 +89,7 @@ Headings use Fredoka. Body text uses Nunito. The palette is the HomeBase green `
 
 This is a Node server, not a static export. A free Node host with a writable disk (for the SQLite file) can run `npm run build` and `npm start`. Do not deploy this prototype publicly with real family data.
 
-## Public preview (GitHub Pages)
+## Live app on GitHub Pages
 
-`scripts/build-pages.sh /homebase` builds a static, sample-data-only copy into `site-export/` for
-https://zionxai5000.github.io/homebase/. See `REPUBLISH.md` for publishing and for turning on auto-deploy.
+https://zionxai5000.github.io/homebase/ is this app running fully in the browser: each device keeps its
+own house in IndexedDB, nothing is sent anywhere. Every push to `main` rebuilds it. See `REPUBLISH.md`.

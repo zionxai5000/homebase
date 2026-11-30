@@ -7,14 +7,6 @@ import { requireFamily } from "@/lib/auth";
 import { approachLabel } from "@/lib/labels";
 import { getPod, listPodRequests } from "@/lib/queries";
 import { formatLong } from "@/lib/time";
-import { PODS } from "@/lib/catalog";
-import { STATIC_SITE } from "@/lib/static-site";
-
-// The public static preview builds one page per sample item. The live app stays dynamic.
-export async function generateStaticParams() {
-  if (!STATIC_SITE) return [];
-  return PODS.map((pod) => ({ id: pod.id }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

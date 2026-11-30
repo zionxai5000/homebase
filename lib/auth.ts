@@ -5,7 +5,6 @@ import { getIdentity, type PersonIdentity } from "../cursor/identity";
 import { one, run } from "@/lib/db";
 import { familyById, familyByOwner, familyForToken } from "@/lib/queries";
 import type { Family } from "@/lib/types";
-import { STATIC_SITE } from "@/lib/static-site";
 
 const COOKIE = "hb_session";
 
@@ -24,8 +23,6 @@ async function personFromHeaders(): Promise<PersonIdentity | null> {
 }
 
 export async function currentFamily(): Promise<Family | null> {
-  // Static preview: no sign-in, no cookies. Everyone sees the sample family.
-  if (STATIC_SITE) return familyById("fam_hale") ?? null;
   const person = await personFromHeaders();
   if (!person) return null;
   const jar = await cookies();

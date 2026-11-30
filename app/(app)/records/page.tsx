@@ -17,6 +17,7 @@ import {
 import { formatShort } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { STATIC_SITE } from "@/lib/static-site";
+import { PdfButton, UploadImage } from "@/components/static-slots";
 
 export const metadata = { title: "Records" };
 
@@ -26,8 +27,7 @@ export default async function RecordsPage({
   searchParams: Promise<{ child?: string }>;
 }) {
   const family = await requireFamily();
-  // The static preview has no query string at build time.
-  const query: Awaited<typeof searchParams> = STATIC_SITE ? {} : await searchParams;
+  const query = await searchParams;
   const children = listChildren(family.id);
   const child = children.find((item) => item.id === query.child) ?? children[0];
   if (!child) {
@@ -73,7 +73,9 @@ export default async function RecordsPage({
         ))}
       </div>
       <div className="mt-5 flex flex-wrap gap-3">
-        {STATIC_SITE ? null : (
+        {STATIC_SITE ? (
+          <PdfButton childId={child.id} />
+        ) : (
           <a className={cn(buttonVariants())} href={`/api/records/${child.id}`}>
             Download PDF
           </a>
@@ -171,7 +173,13 @@ export default async function RecordsPage({
                 <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#3E5246]">{item.kind}</p>
                 <h3 className="font-heading text-xl">{item.title}</h3>
                 <p className="text-sm">{item.body}</p>
-                {item.fileName && !STATIC_SITE ? (
+                {item.fileName && STATIC_SITE ? (
+                  <UploadImage
+                    fileName={item.fileName}
+                    alt={item.title}
+                    className="mt-3 max-h-64 w-full rounded-xl object-contain bg-[#fbf6ee]"
+                  />
+                ) : item.fileName ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={`/api/portfolio/${item.id}`}

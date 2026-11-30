@@ -3,6 +3,7 @@ import { PageHeader, SampleNote } from "@/components/bits";
 import { requireFamily } from "@/lib/auth";
 import { llmConfigured } from "@/lib/ai";
 import { listCoachMessages } from "@/lib/queries";
+import { STATIC_SITE } from "@/lib/static-site";
 
 export const metadata = { title: "Parent Coach" };
 
@@ -11,7 +12,9 @@ export default async function CoachPage() {
   const messages = listCoachMessages(family.id);
   const detail = llmConfigured()
     ? `Live mode is available with ${process.env.LLM_MODEL || "gpt-4o-mini"}. A failed call falls back to the built-in reply.`
-    : "Demo mode. No model key is set. Replies are written for this prototype and stay on this server.";
+    : STATIC_SITE
+      ? "Built-in coach. Replies are written for this prototype, right here in your browser. Nothing is sent anywhere."
+      : "Demo mode. No model key is set. Replies are written for this prototype and stay on this server.";
   return (
     <>
       <PageHeader

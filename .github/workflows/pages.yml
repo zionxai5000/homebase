@@ -1,7 +1,4 @@
-# Parked here because the token that made the first push lacked GitHub's `workflow` scope.
-# To turn on auto-deploy: git mv deploy/github-workflows .github/workflows, push, then set
-# Settings > Pages > Source to "GitHub Actions". See REPUBLISH.md.
-name: Deploy public preview to GitHub Pages
+name: Deploy HomeBase to GitHub Pages
 on:
   push:
     branches: [main]

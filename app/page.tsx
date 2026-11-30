@@ -3,7 +3,8 @@ import { BrandDots } from "@/components/bits";
 import { MarketingFrame } from "@/components/marketing-frame";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { STATIC_SITE, withBase } from "@/lib/static-site";
+import { STATIC_SITE } from "@/lib/static-site";
+import { DemoButton } from "@/components/static-slots";
 
 const pillars = [
   {
@@ -38,11 +39,15 @@ export default function HomePage() {
           A calm place for parents who teach. Plan the week, sit down for the lesson, and keep a simple record of what your children learned.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <form action={STATIC_SITE ? withBase("/house/") : "/api/auth/demo"} method={STATIC_SITE ? "get" : "post"}>
-            <Button type="submit" size="lg" variant="secondary">
-              Open the sample house
-            </Button>
-          </form>
+          {STATIC_SITE ? (
+            <DemoButton size="lg" variant="secondary" />
+          ) : (
+            <form action="/api/auth/demo" method="post">
+              <Button type="submit" size="lg" variant="secondary">
+                Open the sample house
+              </Button>
+            </form>
+          )}
           <Link href="/login" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white")}>
             Start a family
           </Link>
