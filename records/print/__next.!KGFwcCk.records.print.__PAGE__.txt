@@ -1,0 +1,59 @@
+1:"$Sreact.fragment"
+2:"/homebase/_next/static/chunks/3p9kmp2iv4jdk.js"
+3:I[31075,["$2"],"SwRegister"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:"/homebase/_next/static/chunks/39ob-7bbhluf3.js"
+7:"/homebase/_next/static/chunks/2g-7k504jmaro.js"
+8:"/homebase/_next/static/chunks/00edcogk791-r.js"
+9:"/homebase/_next/static/chunks/2a19042e0a0bf.js"
+a:I[22016,["$2","$6","$7","$8","$9"],""]
+e:"LoadingBoundaryProvider"
+f:I[39756,["$2"],"$e"]
+10:I[138,["$2","$6","$7","$8"],"Shell"]
+11:"/homebase/_next/static/chunks/21g-jvxll1-ar.js"
+12:I[74048,["$2","$6","$7","$8","$11"],"default"]
+1a:I[13704,["$2","$6","$7","$8","$9"],"PrintButton"]
+2c:"ViewportBoundary"
+2d:I[97367,["$2"],"$2c"]
+2e:"MetadataBoundary"
+2f:I[97367,["$2"],"$2e"]
+30:"$Sreact.suspense"
+31:I[27201,["$2"],"IconMark"]
+:HL["/homebase/_next/static/chunks/0qd-_r7m3rhac.css","style"]
+c:X
+16:X
+16:C
+19:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"mx-auto max-w-3xl","children":[["$","div",null,{"className":"no-print mb-4 flex flex-wrap gap-3 text-sm","children":[["$","$L1a",null,{}],["$","$La",null,{"href":"/records?child=child_ruth","className":"rounded-full bg-white px-4 py-2 font-semibold ring-1 ring-[#e6dccb]","children":"Back to records"}]]}],["$","p",null,{"className":"text-xs font-bold uppercase tracking-[0.16em] text-[#0C7C37]","children":"HomeBase · prototype"}],"$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21",[],"$L22","$L23","$L24","$L25","$L26","$L27","$L28"]}],["$L29"],"$L2a"]}],"p":"$@2b","v":null,"s":"$c"}}]]
+17:[["children",{"s":"print","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@18","v":"$16","s":"$c"},"c":"$Q19"}]]
+14:[["children",{"s":"records","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@15","v":"$16","s":"$c"},"c":"$Q17"}]]
+d:[["children",{"s":"(app)","h":100,"d":{"r":["$","$Lf",null,{"loading":[["$","p","l",{"className":"text-[#3E5246]","role":"status","children":"Setting the table…"}],[],null],"children":["$","$1","c",{"children":[[["$","script","script-0",{"src":"/homebase/_next/static/chunks/39ob-7bbhluf3.js","async":true}],["$","script","script-1",{"src":"/homebase/_next/static/chunks/2g-7k504jmaro.js","async":true}],["$","script","script-2",{"src":"/homebase/_next/static/chunks/00edcogk791-r.js","async":true}]],["$","$L10",null,{"parentName":"June Hale","email":"june.hale@demo.homebase.test","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$12","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/homebase/_next/static/chunks/21g-jvxll1-ar.js","async":true}]],"template":["$","$L5",null,{}],"notFound":[["$","main",null,{"id":"main","className":"mx-auto flex min-h-[70dvh] max-w-lg flex-col justify-center px-6","children":[["$","svg",null,{"viewBox":"0 0 48 48","className":"h-9 w-9","aria-hidden":true,"children":[["$","rect",null,{"width":"48","height":"48","rx":"14","fill":"#0C7C37"}],["$","path",null,{"d":"M10 22 L24 10 L38 22 H33 V37 H15 V22 Z","fill":"#FFF8EC"}],["$","rect",null,{"x":"21","y":"26","width":"6","height":"11","rx":"1.2","fill":"#F9B82D"}]]}],["$","h1",null,{"className":"mt-4 font-heading text-4xl","children":"That page is not in the house."}],["$","p",null,{"className":"mt-2 text-[#3E5246]","children":"The link may be old, or the sample record is not yours."}],["$","$La",null,{"href":"/","className":"mt-4 font-semibold text-[#0C7C37]","children":"Back to the front porch"}]]}],[]]}]}]]}]}],"p":"$@13","v":null,"s":"$c"},"c":"$Q14"}]]
+0:{"t":{"t":{"s":"","h":88,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/homebase/_next/static/chunks/0qd-_r7m3rhac.css","precedence":"next"}],["$","script","script-0",{"src":"/homebase/_next/static/chunks/3p9kmp2iv4jdk.js","async":true}]],["$","html",null,{"lang":"en","className":"swwdxq_variable _8GlTpG_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2","children":"Skip to content"}],["$","div",null,{"className":"no-print border-b border-[#e6d3a1] bg-[#fff4d6] px-4 py-2 text-center text-sm text-[#1c2b22]","children":["Prototype · sample family and sample lessons · not a school, and not a state record."," ",["$","a",null,{"className":"font-semibold underline underline-offset-2","href":"/homebase/privacy/","children":"Privacy"}]]}],["$","$L3",null,{}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","main",null,{"id":"main","className":"mx-auto flex min-h-[70dvh] max-w-lg flex-col justify-center px-6","children":[["$","svg",null,{"viewBox":"0 0 48 48","className":"h-9 w-9","aria-hidden":true,"children":[["$","rect",null,{"width":"48","height":"48","rx":"14","fill":"#0C7C37"}],["$","path",null,{"d":"M10 22 L24 10 L38 22 H33 V37 H15 V22 Z","fill":"#FFF8EC"}],["$","rect",null,{"x":"21","y":"26","width":"6","height":"11","rx":"1.2","fill":"#F9B82D"}]]}],["$","h1",null,{"className":"mt-4 font-heading text-4xl","children":"That page is not in the house."}],["$","p",null,{"className":"mt-2 text-[#3E5246]","children":"The link may be old, or the sample record is not yours."}],["$","$La",null,{"href":"/","className":"mt-4 font-semibold text-[#0C7C37]","children":"Back to the front porch"}]]}],[]]}],["$","footer",null,{"className":"no-print mt-auto border-t border-[#e6dccb] px-4 py-3 text-center text-xs text-[#3E5246]","children":["Public preview with sample data only. Nothing you type is saved.",[" · Last updated ","Nov 30, 2026, 3:33 PM CT"]]}]]}]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L2d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0C7C37"}]]}],["$","$L2f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$30",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Printable report · HomeBase"}],["$","meta","1",{"name":"description","content":"A calm place for parents who teach. Plan the week, keep a Texas homeschool record, and stay close as a family."}],["$","meta","2",{"name":"application-name","content":"HomeBase"}],["$","link","3",{"rel":"manifest","href":"/homebase/manifest.webmanifest"}],["$","meta","4",{"name":"robots","content":"noindex, nofollow"}],["$","meta","5",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","6",{"name":"apple-mobile-web-app-title","content":"HomeBase"}],["$","meta","7",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","8",{"rel":"icon","href":"/homebase/icons/icon-192.png","sizes":"192x192","type":"image/png"}],["$","link","9",{"rel":"icon","href":"/homebase/icons/icon-512.png","sizes":"512x512","type":"image/png"}],["$","link","10",{"rel":"apple-touch-icon","href":"/homebase/icons/icon-192.png","sizes":"192x192"}],["$","$L31","11",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@32","v":null,"s":"$c"}},"a":"$@33","u":"$@34","b":"lProtrMeXqzTr1dMCrJxd"}
+35:I[97367,["$2"],"OutletBoundary"]
+1b:["$","h1",null,{"className":"font-heading text-4xl","children":"Progress report"}]
+1c:["$","p",null,{"className":"mt-1 text-sm","children":"Sample family. Not a state record."}]
+1d:["$","p",null,{"className":"mt-4 text-lg font-semibold","children":["Ruth Hale",", age ",6,", ","Kindergarten"]}]
+1e:["$","p",null,{"children":["June Hale"," · ","Dallas, Texas"," · ","Montessori"]}]
+1f:["$","p",null,{"className":"text-sm text-[#3E5246]","children":["Prepared ","Monday, November 30"]}]
+20:["$","h2",null,{"className":"mt-6 font-heading text-2xl","children":"Attendance"}]
+21:["$","p",null,{"children":[10," of ",10," recorded school days present."]}]
+22:["$","h2",null,{"className":"mt-6 font-heading text-2xl","children":"Subjects"}]
+23:["$","ul",null,{"children":[["$","li","Reading",{"children":["Reading",": ",20," minutes. ","Ready to move on"]}],["$","li","Spelling",{"children":["Spelling",": ",10," minutes. ","Steady"]}],["$","li","Mathematics",{"children":["Mathematics",": ",0," minutes. ","Needs another look"]}]]}]
+24:["$","h2",null,{"className":"mt-6 font-heading text-2xl","children":"Lessons logged"}]
+25:["$","ul",null,{"children":[["$","li","The letter L, like lion",{"children":["Wednesday, November 25",": ","The letter L, like lion"," (",20," min)"]}]]}]
+26:["$","h2",null,{"className":"mt-6 font-heading text-2xl","children":"Portfolio"}]
+27:["$","ul",null,{"children":[["$","li","L words at the store",{"children":["note",": ","L words at the store"]}]]}]
+28:["$","p",null,{"className":"mt-6 text-sm leading-relaxed","children":"This is a parent’s own record. It is not filed with TEA from this app. A bona fide Texas homeschool keeps a written curriculum that includes reading, spelling, grammar, mathematics, and good citizenship. This page is not legal advice, not a transcript, and not an accreditation document."}]
+29:["$","script","script-0",{"src":"/homebase/_next/static/chunks/2a19042e0a0bf.js","async":true}]
+2a:["$","$L35",null,{"children":["$","$30",null,{"name":"Next.MetadataOutlet","children":"$@36"}]}]
+c:300
+36:null
+34:true
+c:C
+33:0
+18:"$undefined"
+15:"$undefined"
+13:"$undefined"
+b:"$undefined"
+32:"$undefined"
+2b:"$undefined"

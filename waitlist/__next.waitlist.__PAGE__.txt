@@ -1,0 +1,42 @@
+1:"$Sreact.fragment"
+2:"/homebase/_next/static/chunks/3p9kmp2iv4jdk.js"
+3:I[31075,["$2"],"SwRegister"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:"/homebase/_next/static/chunks/06pqlhxrj4kx1.js"
+7:"/homebase/_next/static/chunks/00edcogk791-r.js"
+8:I[22016,["$2","$6","$7"],""]
+f:I[18835,["$2","$6","$7"],"WaitlistForm"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:"$Sreact.suspense"
+20:I[27201,["$2"],"IconMark"]
+:HL["/homebase/_next/static/chunks/0qd-_r7m3rhac.css","style"]
+a:X
+d:X
+d:C
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"flex flex-1 flex-col","children":[["$","header",null,{"className":"no-print mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-4","children":[["$","$L8",null,{"href":"/","className":"flex items-center gap-2","children":[["$","svg",null,{"viewBox":"0 0 48 48","className":"h-9 w-9","aria-hidden":true,"children":[["$","rect",null,{"width":"48","height":"48","rx":"14","fill":"#0C7C37"}],["$","path",null,{"d":"M10 22 L24 10 L38 22 H33 V37 H15 V22 Z","fill":"#FFF8EC"}],["$","rect",null,{"x":"21","y":"26","width":"6","height":"11","rx":"1.2","fill":"#F9B82D"}]]}],["$","span",null,{"className":"font-heading text-xl","children":"HomeBase"}]]}],["$","nav",null,{"className":"flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-sm font-semibold","children":[["$","$L8",null,{"href":"/kit","children":"Kit"}],["$","$L8",null,{"href":"/waitlist","children":"Waitlist"}],["$","$L8",null,{"href":"/privacy","children":"Privacy"}],["$","$L8",null,{"href":"/house","children":"The house"}]]}]]}],["$","main",null,{"id":"main","className":"mx-auto w-full max-w-5xl flex-1 px-4 pb-16","children":[["$","header",null,{"className":"mb-6 max-w-3xl","children":[["$","p",null,{"className":"text-xs font-bold uppercase tracking-[0.16em] text-[#0C7C37]","children":"Interest list"}],["$","h1",null,{"className":"mt-1 font-heading text-3xl leading-tight text-balance md:text-4xl","children":"Leave a name. We will not write to you."}],["$","p",null,{"className":"mt-2 text-[17px] leading-relaxed text-[#3E5246]","children":"HomeBase Academy is a hoped-for Texas private school. It is not open, not accredited, and not taking students. This form only saves a row on this prototype."}]]}],["$","div",null,{"className":"max-w-xl rounded-3xl bg-white p-5 ring-1 ring-[#e6dccb]","children":["$","$Lf",null,{}]}]]}],["$","footer",null,{"className":"border-t border-[#e6dccb] px-4 py-8 text-center text-sm text-[#3E5246]","children":[["$","span",null,{"className":"inline-flex gap-1.5","aria-hidden":true,"children":["$L10","$L11","$L12","$L13","$L14"]}],"$L15","$L16"]}]]}],["$L17","$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$a"}}]]
+b:[["children",{"s":"waitlist","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@c","v":"$d","s":"$a"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/homebase/_next/static/chunks/0qd-_r7m3rhac.css","precedence":"next"}],["$","script","script-0",{"src":"/homebase/_next/static/chunks/3p9kmp2iv4jdk.js","async":true}]],["$","html",null,{"lang":"en","className":"swwdxq_variable _8GlTpG_variable h-full antialiased","children":["$","body",null,{"className":"min-h-full flex flex-col","children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2","children":"Skip to content"}],["$","div",null,{"className":"no-print border-b border-[#e6d3a1] bg-[#fff4d6] px-4 py-2 text-center text-sm text-[#1c2b22]","children":["Prototype · sample family and sample lessons · not a school, and not a state record."," ",["$","a",null,{"className":"font-semibold underline underline-offset-2","href":"/homebase/privacy/","children":"Privacy"}]]}],["$","$L3",null,{}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","main",null,{"id":"main","className":"mx-auto flex min-h-[70dvh] max-w-lg flex-col justify-center px-6","children":[["$","svg",null,{"viewBox":"0 0 48 48","className":"h-9 w-9","aria-hidden":true,"children":[["$","rect",null,{"width":"48","height":"48","rx":"14","fill":"#0C7C37"}],["$","path",null,{"d":"M10 22 L24 10 L38 22 H33 V37 H15 V22 Z","fill":"#FFF8EC"}],["$","rect",null,{"x":"21","y":"26","width":"6","height":"11","rx":"1.2","fill":"#F9B82D"}]]}],["$","h1",null,{"className":"mt-4 font-heading text-4xl","children":"That page is not in the house."}],["$","p",null,{"className":"mt-2 text-[#3E5246]","children":"The link may be old, or the sample record is not yours."}],["$","$L8",null,{"href":"/","className":"mt-4 font-semibold text-[#0C7C37]","children":"Back to the front porch"}]]}],[]]}],["$","footer",null,{"className":"no-print mt-auto border-t border-[#e6dccb] px-4 py-3 text-center text-xs text-[#3E5246]","children":["Public preview with sample data only. Nothing you type is saved.",[" · Last updated ","Nov 30, 2026, 3:33 PM CT"]]}]]}]}]]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0C7C37"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Waitlist · HomeBase"}],["$","meta","1",{"name":"description","content":"A calm place for parents who teach. Plan the week, keep a Texas homeschool record, and stay close as a family."}],["$","meta","2",{"name":"application-name","content":"HomeBase"}],["$","link","3",{"rel":"manifest","href":"/homebase/manifest.webmanifest"}],["$","meta","4",{"name":"robots","content":"noindex, nofollow"}],["$","meta","5",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","6",{"name":"apple-mobile-web-app-title","content":"HomeBase"}],["$","meta","7",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","8",{"rel":"icon","href":"/homebase/icons/icon-192.png","sizes":"192x192","type":"image/png"}],["$","link","9",{"rel":"icon","href":"/homebase/icons/icon-512.png","sizes":"512x512","type":"image/png"}],["$","link","10",{"rel":"apple-touch-icon","href":"/homebase/icons/icon-192.png","sizes":"192x192"}],["$","$L20","11",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$a"}},"a":"$@22","u":"$@23","b":"lProtrMeXqzTr1dMCrJxd"}
+24:I[97367,["$2"],"OutletBoundary"]
+10:["$","span","#F9B82D",{"className":"size-2.5 rounded-full","style":{"background":"#F9B82D"}}]
+11:["$","span","#2BA9E0",{"className":"size-2.5 rounded-full","style":{"background":"#2BA9E0"}}]
+12:["$","span","#EF5DA8",{"className":"size-2.5 rounded-full","style":{"background":"#EF5DA8"}}]
+13:["$","span","#F79420",{"className":"size-2.5 rounded-full","style":{"background":"#F79420"}}]
+14:["$","span","#9B5DE5",{"className":"size-2.5 rounded-full","style":{"background":"#9B5DE5"}}]
+15:["$","p",null,{"className":"mt-3 font-heading text-lg text-[#1c2b22]","children":"Learn. Grow. Thrive."}]
+16:["$","p",null,{"className":"mx-auto mt-1 max-w-md","children":"Children’s profiles are created by a parent. No ads. No tracking scripts. This build is a prototype."}]
+17:["$","script","script-0",{"src":"/homebase/_next/static/chunks/06pqlhxrj4kx1.js","async":true}]
+18:["$","script","script-1",{"src":"/homebase/_next/static/chunks/00edcogk791-r.js","async":true}]
+19:["$","$L24",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+a:300
+25:null
+23:true
+a:C
+22:0
+c:"$undefined"
+9:"$undefined"
+21:"$undefined"
+1a:"$undefined"

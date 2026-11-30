@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,13704,t=>{"use strict";var e=t.i(43476);t.s(["PrintButton",0,function(){return(0,e.jsx)("button",{type:"button",className:"rounded-full bg-[#0C7C37] px-4 py-2 text-sm font-semibold text-white",onClick:()=>window.print(),children:"Use the browser print dialog"})}])}]);
