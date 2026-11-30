@@ -1,25 +1,17 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { childTone } from "@/lib/labels";
+import { withBase } from "@/lib/static-site";
 
-export function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden>
-      <rect width="48" height="48" rx="14" fill="#0C7C37" />
-      <path d="M10 22 L24 10 L38 22 H33 V37 H15 V22 Z" fill="#FFF8EC" />
-      <rect x="21" y="26" width="6" height="11" rx="1.2" fill="#F9B82D" />
-    </svg>
-  );
-}
-
-export function BrandDots() {
-  return (
-    <span className="inline-flex gap-1.5" aria-hidden>
-      {["#F9B82D", "#2BA9E0", "#EF5DA8", "#F79420", "#9B5DE5"].map((color) => (
-        <span key={color} className="size-2.5 rounded-full" style={{ background: color }} />
-      ))}
-    </span>
-  );
+/**
+ * The HomeBase logo: the original full lockup (house, open book, rising sun, HOMEBASE,
+ * LEARN. GROW. THRIVE.). Use it everywhere. The wordless mark is only for small square icons.
+ * On a green field, put it on a cream plate (BrandLogo plate) so the green wordmark keeps contrast.
+ */
+export function BrandLogo({ className = "h-14 w-auto", plate = false }: { className?: string; plate?: boolean }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  const img = <img src={withBase("/brand/homebase-logo.png")} alt="HomeBase. Learn. Grow. Thrive." width={421} height={360} className={className} />;
+  return plate ? <span className="inline-flex rounded-2xl bg-[#FFF8EC] px-3 py-2">{img}</span> : img;
 }
 
 export function PageHeader({

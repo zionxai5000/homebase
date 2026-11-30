@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandDots } from "@/components/bits";
+import { BrandLogo } from "@/components/bits";
 import { MarketingFrame } from "@/components/marketing-frame";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -32,7 +32,7 @@ export default function HomePage() {
   return (
     <MarketingFrame>
       <section className="overflow-hidden rounded-[2rem] bg-[#0C7C37] px-6 py-10 text-white md:px-12 md:py-14">
-        <BrandDots />
+        <BrandLogo plate className="h-20 w-auto md:h-24" />
         <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#F9B82D]">HomeBase · Learn. Grow. Thrive.</p>
         <h1 className="mt-3 max-w-xl font-heading text-5xl leading-[1.02] md:text-6xl">Welcome home.</h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/90">

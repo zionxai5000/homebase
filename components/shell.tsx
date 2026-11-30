@@ -12,7 +12,7 @@ import {
   SunMedium,
   Users,
 } from "lucide-react";
-import { BrandMark } from "@/components/bits";
+import { BrandLogo } from "@/components/bits";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -62,12 +62,8 @@ export function Shell({
   return (
     <div className="md:grid md:grid-cols-[16.5rem_minmax(0,1fr)]">
       <aside className="no-print hidden bg-[#0C7C37] text-white md:sticky md:top-0 md:flex md:h-[calc(100dvh-41px)] md:flex-col md:overflow-y-auto md:px-4 md:py-5">
-        <Link href="/house" className="flex items-center gap-2 px-2">
-          <BrandMark />
-          <span>
-            <span className="block font-heading text-xl leading-none">HomeBase</span>
-            <span className="text-xs text-white/80">Learn. Grow. Thrive.</span>
-          </span>
+        <Link href="/house" className="mx-2 flex justify-center rounded-2xl bg-[#FFF8EC] px-3 py-3" aria-label="HomeBase, the house">
+          <BrandLogo className="h-20 w-auto" />
         </Link>
         <nav className="mt-6 grid gap-1" aria-label="Main">
           {primary.map((item) => (
@@ -101,9 +97,8 @@ export function Shell({
       </aside>
       <div className="min-w-0">
         <div className="no-print flex items-center justify-between border-b border-[#e6dccb] bg-[#fffdf8] px-4 py-3 md:hidden">
-          <Link href="/house" className="flex items-center gap-2">
-            <BrandMark className="h-8 w-8" />
-            <span className="font-heading text-lg">HomeBase</span>
+          <Link href="/house" className="flex shrink-0 items-center" aria-label="HomeBase, the house">
+            <BrandLogo className="h-12 w-auto" />
           </Link>
           <p className="max-w-[10rem] truncate text-sm text-[#3E5246]">{parentName}</p>
         </div>

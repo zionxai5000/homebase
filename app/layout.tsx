@@ -28,10 +28,12 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "HomeBase", statusBarStyle: "default" },
   icons: {
     icon: [
+      { url: withBase("/icons/favicon-32.png"), sizes: "32x32", type: "image/png" },
       { url: withBase("/icons/icon-192.png"), sizes: "192x192", type: "image/png" },
       { url: withBase("/icons/icon-512.png"), sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: withBase("/icons/icon-192.png"), sizes: "192x192" }],
+    apple: [{ url: withBase("/icons/apple-touch-icon.png"), sizes: "180x180" }],
+    shortcut: [{ url: withBase("/favicon.ico") }],
   },
 };
 

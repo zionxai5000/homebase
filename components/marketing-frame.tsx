@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BrandDots, BrandMark } from "@/components/bits";
+import { BrandLogo } from "@/components/bits";
 import { currentFamily } from "@/lib/auth";
 import { STATIC_SITE } from "@/lib/static-site";
 import { FamilyNavLink } from "@/components/static-slots";
@@ -10,9 +10,8 @@ export async function MarketingFrame({ children }: { children: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col">
       <header className="no-print mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-4">
-        <Link href="/" className="flex items-center gap-2">
-          <BrandMark />
-          <span className="font-heading text-xl">HomeBase</span>
+        <Link href="/" className="flex shrink-0 items-center" aria-label="HomeBase home">
+          <BrandLogo className="h-14 w-auto md:h-16" />
         </Link>
         <nav className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-sm font-semibold">
           <Link href="/kit">Kit</Link>
@@ -25,8 +24,7 @@ export async function MarketingFrame({ children }: { children: ReactNode }) {
         {children}
       </main>
       <footer className="border-t border-[#e6dccb] px-4 py-8 text-center text-sm text-[#3E5246]">
-        <BrandDots />
-        <p className="mt-3 font-heading text-lg text-[#1c2b22]">Learn. Grow. Thrive.</p>
+        <BrandLogo className="mx-auto h-20 w-auto" />
         <p className="mx-auto mt-1 max-w-md">
           Children’s profiles are created by a parent. No ads. No tracking scripts. This build is a prototype.
         </p>
