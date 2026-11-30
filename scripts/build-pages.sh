@@ -6,6 +6,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BASE="${1:-/homebase}"
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/homebase-pages.XXXXXX")"
 OUT="$ROOT/site-export"
+trap 'rm -rf "$STAGE"' EXIT
 
 # Throwaway copy so the real app (server, API routes, actions) stays unchanged.
 tar -C "$ROOT" --exclude=./node_modules --exclude=./.next --exclude=./out --exclude=./site-export \
