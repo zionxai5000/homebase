@@ -1,0 +1,43 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+
+export function VideoSlot({
+  videoId,
+  title,
+  credit,
+}: {
+  videoId: string;
+  title: string;
+  credit: string;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="overflow-hidden rounded-2xl border border-[#e6dccb] bg-[#1c2b22] text-white">
+      {open ? (
+        <div className="aspect-video">
+          <iframe
+            className="h-full w-full"
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      ) : (
+        <div className="flex aspect-video flex-col items-start justify-end gap-3 p-5">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#F9B82D]">Video slot</p>
+          <p className="font-heading text-2xl leading-tight">{title}</p>
+          <p className="max-w-md text-sm text-white/80">
+            From {credit}. It stays unloaded until you press play, so this page does not contact YouTube on its own.
+          </p>
+          <Button type="button" variant="secondary" onClick={() => setOpen(true)}>
+            Play the sample video
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
