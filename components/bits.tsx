@@ -5,13 +5,31 @@ import { withBase } from "@/lib/static-site";
 
 /**
  * The HomeBase logo: the original full lockup (house, open book, rising sun, HOMEBASE,
- * LEARN. GROW. THRIVE.). Use it everywhere. The wordless mark is only for small square icons.
- * On a green field, put it on a cream plate (BrandLogo plate) so the green wordmark keeps contrast.
+ * LEARN. GROW. THRIVE.). Use it where it has room and the name is not already right beside it:
+ * the site footer, the desktop sidebar, the offline and not-found pages.
+ * Where it would be small or cramped (site header, phone top bar), or the name and tagline are
+ * already written next to it (home banner), use BrandMark instead. Small square icons use the mark too.
+ * On green, either one sits on a cream plate: the green art disappears on #0C7C37.
  */
 export function BrandLogo({ className = "h-14 w-auto", plate = false }: { className?: string; plate?: boolean }) {
   // eslint-disable-next-line @next/next/no-img-element
   const img = <img src={withBase("/brand/homebase-logo.png")} alt="HomeBase. Learn. Grow. Thrive." width={421} height={360} className={className} />;
   return plate ? <span className="inline-flex rounded-2xl bg-[#FFF8EC] px-3 py-2">{img}</span> : img;
+}
+
+/** The wordless mark (house, open book, rising sun) from the original art. See BrandLogo for where each goes. */
+export function BrandMark({
+  className = "h-12 w-auto",
+  plate = false,
+  alt = "HomeBase",
+}: {
+  className?: string;
+  plate?: boolean;
+  alt?: string;
+}) {
+  // eslint-disable-next-line @next/next/no-img-element
+  const img = <img src={withBase("/brand/homebase-mark.png")} alt={alt} width={345} height={360} className={className} />;
+  return plate ? <span className="inline-flex rounded-2xl bg-[#FFF8EC] p-2.5">{img}</span> : img;
 }
 
 export function PageHeader({

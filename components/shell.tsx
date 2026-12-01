@@ -12,7 +12,7 @@ import {
   SunMedium,
   Users,
 } from "lucide-react";
-import { BrandLogo } from "@/components/bits";
+import { BrandLogo, BrandMark } from "@/components/bits";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -98,7 +98,7 @@ export function Shell({
       <div className="min-w-0">
         <div className="no-print flex items-center justify-between border-b border-[#e6dccb] bg-[#fffdf8] px-4 py-3 md:hidden">
           <Link href="/house" className="flex shrink-0 items-center" aria-label="HomeBase, the house">
-            <BrandLogo className="h-12 w-auto" />
+            <BrandMark className="h-10 w-auto" />
           </Link>
           <p className="max-w-[10rem] truncate text-sm text-[#3E5246]">{parentName}</p>
         </div>

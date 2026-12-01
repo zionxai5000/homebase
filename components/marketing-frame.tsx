@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { BrandLogo } from "@/components/bits";
+import { BrandLogo, BrandMark } from "@/components/bits";
 import { currentFamily } from "@/lib/auth";
 import { STATIC_SITE } from "@/lib/static-site";
 import { FamilyNavLink } from "@/components/static-slots";
@@ -11,7 +11,7 @@ export async function MarketingFrame({ children }: { children: ReactNode }) {
     <div className="flex flex-1 flex-col">
       <header className="no-print mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-4">
         <Link href="/" className="flex shrink-0 items-center" aria-label="HomeBase home">
-          <BrandLogo className="h-14 w-auto md:h-16" />
+          <BrandMark className="h-11 w-auto md:h-12" />
         </Link>
         <nav className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1 text-sm font-semibold">
           <Link href="/kit">Kit</Link>
