@@ -8,34 +8,7 @@ export function seedDatabase(db: SqliteDb) {
   const focus = focusWeekStart(today);
   const prev = addDays(focus, -7);
 
-  const insertLesson = db.prepare(`INSERT INTO lessons (
-    id, title, subject, record_subjects, grade, minutes, approaches, age_band,
-    objectives, video_id, video_title, video_credit, worksheet, parent_note, quiz,
-    wisdom_title, wisdom_body, wisdom_verse
-  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
-
-  for (const lesson of LESSONS) {
-    insertLesson.run(
-      lesson.id,
-      lesson.title,
-      lesson.subject,
-      JSON.stringify(lesson.recordSubjects),
-      lesson.grade,
-      lesson.minutes,
-      JSON.stringify(lesson.approaches),
-      lesson.ageBand,
-      JSON.stringify(lesson.objectives),
-      lesson.videoId,
-      lesson.videoTitle,
-      lesson.videoCredit,
-      JSON.stringify(lesson.worksheet),
-      lesson.parentNote,
-      JSON.stringify(lesson.quiz),
-      lesson.wisdomTitle,
-      lesson.wisdomBody,
-      lesson.wisdomVerse,
-    );
-  }
+  seedCatalog(db);
 
   const insertPod = db.prepare(`INSERT INTO pods (
     id, name, neighborhood, city, ages, days, meeting, size_label, open_spots, approach, about, host_note
@@ -54,20 +27,6 @@ export function seedDatabase(db: SqliteDb) {
       pod.approach,
       pod.about,
       pod.hostNote,
-    );
-  }
-
-  const insertDevotion = db.prepare(
-    `INSERT INTO devotions (weekday, title, reference, verse, body, lesson_ids) VALUES (?, ?, ?, ?, ?, ?)`,
-  );
-  for (const devotion of DEVOTIONS) {
-    insertDevotion.run(
-      devotion.weekday,
-      devotion.title,
-      devotion.reference,
-      devotion.verse,
-      devotion.body,
-      JSON.stringify(devotion.lessonIds),
     );
   }
 
@@ -122,7 +81,7 @@ export function seedDatabase(db: SqliteDb) {
     ["p_ruth_now_b", "child_ruth", "READ-K-U1-L03", focus, 2, "planned", 1, "Wednesday review. Keep it short."],
     ["p_caleb_now_a", "child_caleb", "MATH-G3-U2-L04", focus, 1, "planned", 0, "Carry the fraction lesson to Tuesday."],
     ["p_caleb_now_b", "child_caleb", "WRITE-G4-U2-L02", focus, 3, "planned", 1, "A real thank-you, not a practice name."],
-    ["p_miriam_now_a", "child_miriam", "CIV-G5-U1-L02", focus, 1, "planned", 0, "The video is young. Stay for the writing."],
+    ["p_miriam_now_a", "child_miriam", "CIV-G5-U1-L02", focus, 1, "planned", 0, "Stay for the writing after the sort."],
     ["p_miriam_now_b", "child_miriam", "SCI-G5-U2-L01", focus, 3, "planned", 1, "Thursday. One real plant."],
   ];
   for (const row of plans) insertPlan.run(...row);
@@ -140,7 +99,7 @@ export function seedDatabase(db: SqliteDb) {
         childId,
         day,
         miriamOut ? 0 : 1,
-        miriamOut ? "Dentist in the morning. Sample parent note." : "",
+        miriamOut ? "Dentist in the morning." : "",
       );
     });
   }
@@ -180,7 +139,7 @@ export function seedDatabase(db: SqliteDb) {
     `${wed}T15:00:00.000Z`,
     "note",
     "L words at the store",
-    "Sample note. Ruth found leaf, lamp, and lemon on labels. We stopped after three. She was still smiling.",
+    "Ruth found leaf, lamp, and lemon on labels. We stopped after three. She was still smiling.",
     null,
     null,
   );
@@ -192,7 +151,7 @@ export function seedDatabase(db: SqliteDb) {
     `${mon}T16:00:00.000Z`,
     "note",
     "Tens city",
-    "Sample note. Caleb built 37 as three tens and seven ones with paper strips. Not a photograph, and not real schoolwork.",
+    "Caleb built 37 as three tens and seven ones with paper strips, then built 73 and explained the difference.",
     null,
     null,
   );
@@ -204,7 +163,7 @@ export function seedDatabase(db: SqliteDb) {
     `${tue}T18:30:00.000Z`,
     "note",
     "Dinner retelling",
-    "Sample note. Miriam explained why a city would grow by a river, then asked what our block shares. We did not finish the thought. That is fine.",
+    "Miriam explained why a city would grow by a river, then asked what our block shares. We did not finish the thought. That is fine.",
     null,
     null,
   );
@@ -215,7 +174,91 @@ export function seedDatabase(db: SqliteDb) {
     "coach_seed",
     "fam_hale",
     "assistant",
-    "June, the week is short on purpose. Ruth starts Monday with fair shares. Caleb still owes the fraction quiz from last week. Miriam's citizenship conversation is waiting, and the video is younger than she is, so stay for the writing after it. Begin with whichever child is ready. Leave the rest.",
+    "June, the week is short on purpose. Ruth starts Monday with fair shares. Caleb still owes the fraction quiz from last week. Miriam's citizenship conversation is waiting; the writing after the sort is the real work. Begin with whichever child is ready. Leave the rest.",
     now,
   );
+}
+
+/** Lessons and devotions come from the catalog. Safe to run on every open. */
+export function seedCatalog(db: SqliteDb) {
+  const cols = [
+    "title", "subject", "record_subjects", "grade", "minutes", "approaches", "age_band",
+    "objectives", "video_id", "video_title", "video_credit", "worksheet", "parent_note", "quiz",
+    "wisdom_title", "wisdom_body", "wisdom_verse",
+  ];
+  const upsertLesson = db.prepare(`INSERT INTO lessons (id, ${cols.join(", ")})
+    VALUES (${["?", ...cols.map(() => "?")].join(", ")})
+    ON CONFLICT(id) DO UPDATE SET ${cols.map((col) => `${col} = excluded.${col}`).join(", ")}`);
+  for (const lesson of LESSONS) {
+    upsertLesson.run(
+      lesson.id,
+      lesson.title,
+      lesson.subject,
+      JSON.stringify(lesson.recordSubjects),
+      lesson.grade,
+      lesson.minutes,
+      JSON.stringify(lesson.approaches),
+      lesson.ageBand,
+      JSON.stringify(lesson.objectives),
+      lesson.videoId,
+      lesson.videoTitle,
+      lesson.videoCredit,
+      JSON.stringify(lesson.worksheet),
+      lesson.parentNote,
+      JSON.stringify(lesson.quiz),
+      lesson.wisdomTitle,
+      lesson.wisdomBody,
+      lesson.wisdomVerse,
+    );
+  }
+  const upsertDevotion = db.prepare(
+    `INSERT INTO devotions (weekday, title, reference, verse, body, lesson_ids) VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT(weekday) DO UPDATE SET title = excluded.title, reference = excluded.reference,
+       verse = excluded.verse, body = excluded.body, lesson_ids = excluded.lesson_ids`,
+  );
+  for (const devotion of DEVOTIONS) {
+    upsertDevotion.run(
+      devotion.weekday,
+      devotion.title,
+      devotion.reference,
+      devotion.verse,
+      devotion.body,
+      JSON.stringify(devotion.lessonIds),
+    );
+  }
+}
+
+const TOUR_READING: [string, string, string, string, string, string][] = [
+  ["read_ruth_1", "child_ruth", "Frog and Toad Are Friends", "Arnold Lobel", "read-aloud", "She asked for the swimming story twice."],
+  ["read_caleb_1", "child_caleb", "Charlotte’s Web", "E. B. White", "finished", "Read on his own, two chapters a night."],
+  ["read_caleb_2", "child_caleb", "The Boxcar Children", "Gertrude Chandler Warner", "reading", ""],
+  ["read_miriam_1", "child_miriam", "Little Britches", "Ralph Moody", "finished", "Talked about work and fairness at dinner."],
+  ["read_miriam_2", "child_miriam", "The Hiding Place", "Corrie ten Boom", "reading", "Reading with Mom, a chapter at a time."],
+];
+
+/**
+ * Runs on every open of an existing house. It never deletes a family's own
+ * rows: it refreshes the shelf and tidies the tour family's wording.
+ */
+export function migrateHouse(db: SqliteDb) {
+  seedCatalog(db);
+  const tour = db.prepare("SELECT id FROM families WHERE id = ?").get("fam_hale");
+  if (!tour) return;
+  const fix = db.prepare("UPDATE portfolio SET body = ? WHERE id = ? AND body LIKE 'Sample note.%'");
+  fix.run("Ruth found leaf, lamp, and lemon on labels. We stopped after three. She was still smiling.", "port_ruth");
+  fix.run("Caleb built 37 as three tens and seven ones with paper strips, then built 73 and explained the difference.", "port_caleb");
+  fix.run(
+    "Miriam explained why a city would grow by a river, then asked what our block shares. We did not finish the thought. That is fine.",
+    "port_miriam",
+  );
+  db.prepare("UPDATE attendance SET note = 'Dentist in the morning.' WHERE note = 'Dentist in the morning. Sample parent note.'").run();
+  db.prepare("UPDATE plan_items SET note = 'Stay for the writing after the sort.' WHERE note = 'The video is young. Stay for the writing.'").run();
+  const addReading = db.prepare(
+    `INSERT OR IGNORE INTO reading_log (id, child_id, title, author, status, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+  );
+  const hasChild = db.prepare("SELECT id FROM children WHERE id = ?");
+  const now = new Date().toISOString();
+  for (const row of TOUR_READING) {
+    if (hasChild.get(row[1])) addReading.run(...row, now);
+  }
 }

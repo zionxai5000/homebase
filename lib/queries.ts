@@ -384,3 +384,101 @@ export function openLessonTitles(familyId: string): string[] {
   }
   return [...titles];
 }
+
+export type ReadingEntry = {
+  id: string;
+  childId: string;
+  title: string;
+  author: string;
+  status: string;
+  note: string;
+  createdAt: string;
+};
+
+export function listReading(childId: string): ReadingEntry[] {
+  return all<{ id: string; child_id: string; title: string; author: string; status: string; note: string; created_at: string }>(
+    "SELECT * FROM reading_log WHERE child_id = ? ORDER BY created_at DESC, id",
+    childId,
+  ).map((row) => ({
+    id: row.id,
+    childId: row.child_id,
+    title: row.title,
+    author: row.author,
+    status: row.status,
+    note: row.note,
+    createdAt: row.created_at,
+  }));
+}
+
+export type Circle = {
+  id: string;
+  familyId: string;
+  role: "host" | "member";
+  name: string;
+  area: string;
+  ages: string;
+  days: string;
+  meeting: string;
+  capacity: number;
+  approach: string;
+  about: string;
+  hostName: string;
+  contact: string;
+  createdAt: string;
+};
+
+type CircleRow = {
+  id: string;
+  family_id: string;
+  role: string;
+  name: string;
+  area: string;
+  ages: string;
+  days: string;
+  meeting: string;
+  capacity: number;
+  approach: string;
+  about: string;
+  host_name: string;
+  contact: string;
+  created_at: string;
+};
+
+function toCircle(row: CircleRow): Circle {
+  return {
+    id: row.id,
+    familyId: row.family_id,
+    role: row.role === "member" ? "member" : "host",
+    name: row.name,
+    area: row.area,
+    ages: row.ages,
+    days: row.days,
+    meeting: row.meeting,
+    capacity: Number(row.capacity),
+    approach: row.approach,
+    about: row.about,
+    hostName: row.host_name,
+    contact: row.contact,
+    createdAt: row.created_at,
+  };
+}
+
+export function listCircles(familyId: string): Circle[] {
+  return all<CircleRow>("SELECT * FROM pod_circles WHERE family_id = ? ORDER BY created_at DESC", familyId).map(toCircle);
+}
+
+export function getCircle(familyId: string, id: string): Circle | undefined {
+  const row = one<CircleRow>("SELECT * FROM pod_circles WHERE family_id = ? AND id = ?", familyId, id);
+  return row ? toCircle(row) : undefined;
+}
+
+export function listCircleMembers(circleId: string) {
+  return all<{ id: string; family_name: string; children: string; note: string; created_at: string }>(
+    "SELECT * FROM pod_circle_members WHERE circle_id = ? ORDER BY created_at",
+    circleId,
+  ).map((row) => ({ id: row.id, familyName: row.family_name, children: row.children, note: row.note, createdAt: row.created_at }));
+}
+
+export function listKitInterest() {
+  return all<{ id: string; kit: string; email: string; created_at: string }>("SELECT * FROM kit_interest ORDER BY created_at DESC");
+}

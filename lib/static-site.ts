@@ -1,7 +1,7 @@
 /**
- * Public static preview (GitHub Pages). Set at build time by scripts/build-pages.sh.
- * In this mode there is no server: the sample family is baked in at build time,
- * and forms explain that nothing is saved.
+ * Public site build (GitHub Pages). Set at build time by scripts/build-pages.sh.
+ * In this mode the whole app runs in the browser and each house is saved on
+ * the device that created it.
  */
 export const STATIC_SITE = process.env.NEXT_PUBLIC_HOMEBASE_STATIC === "1";
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";

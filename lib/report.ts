@@ -1,4 +1,3 @@
-import { DEMO_EMAIL } from "@/lib/catalog";
 import type { ReportInput } from "@/lib/pdf";
 import { approachLabel, progressLabel } from "@/lib/labels";
 import {
@@ -6,6 +5,7 @@ import {
   listAttendance,
   listPortfolio,
   listProgress,
+  listReading,
   listSubjectLogs,
 } from "@/lib/queries";
 import type { Child, Family } from "@/lib/types";
@@ -50,6 +50,10 @@ export function buildReportInput(family: Family, child: Child): ReportInput {
     subjects,
     lessons,
     portfolio: listPortfolio(child.id).map((item) => ({ title: item.title, kind: item.kind })),
-    demo: family.email === DEMO_EMAIL,
+    reading: listReading(child.id).map((book) => ({
+      title: book.title,
+      author: book.author,
+      status: book.status === "finished" ? "Finished" : book.status === "read-aloud" ? "Read aloud" : "Reading now",
+    })),
   };
 }

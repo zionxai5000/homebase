@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 type ButtonLook = Pick<ComponentProps<typeof Button>, "size" | "variant" | "className">;
 
-export function DemoButton(props: ButtonLook) {
+export function DemoButton({ label = "Take the tour", ...props }: ButtonLook & { label?: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   return (
@@ -34,7 +34,7 @@ export function DemoButton(props: ButtonLook) {
         router.push("/house");
       }}
     >
-      {busy ? "Opening…" : "Open the sample house"}
+      {busy ? "Opening…" : label}
     </Button>
   );
 }
@@ -47,7 +47,7 @@ export function StartFamilyForm() {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const parentName = String(form.get("parentName") || "").trim();
-    const city = String(form.get("city") || "").trim() || "Dallas, Texas";
+    const city = String(form.get("city") || "").trim() || "Texas";
     if (parentName.length < 2) {
       setError("Add your name so the house has someone to greet.");
       return;
@@ -64,21 +64,22 @@ export function StartFamilyForm() {
   }
   return (
     <form onSubmit={submit} className="grid gap-4 rounded-3xl bg-white p-6 ring-1 ring-[#e6dccb]">
-      <h2 className="font-heading text-2xl">Start a family</h2>
+      <h2 className="font-heading text-2xl">Create your house</h2>
+      <p className="-mt-2 text-sm text-[#3E5246]">Your name and city. Children come next, and the first week is ready right after.</p>
       <div className="grid gap-2">
         <Label htmlFor="parentName">Your name</Label>
         <Input id="parentName" name="parentName" required placeholder="Parent name" />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="city">City</Label>
-        <Input id="city" name="city" defaultValue="Dallas, Texas" />
+        <Input id="city" name="city" placeholder="Austin, Texas" />
       </div>
       {error ? <p className="text-sm text-[#9d2f22]">{error}</p> : null}
       <Button type="submit" disabled={busy}>
-        {busy ? "Opening…" : "Create the house"}
+        {busy ? "Opening…" : "Create my house"}
       </Button>
       <p className="text-sm text-[#3E5246]">
-        Your house is kept in this browser on this device. Nothing is sent to HomeBase or anyone else.
+        Your house is saved in this browser on this device. No account, no password.
       </p>
     </form>
   );
@@ -105,7 +106,7 @@ export function FamilyNavLink() {
   useEffect(() => {
     setHasFamily(Boolean(sessionFamilyId()));
   }, []);
-  return hasFamily ? <Link href="/house">The house</Link> : <Link href="/login">Sign in</Link>;
+  return hasFamily ? <Link href="/house">My house</Link> : <Link href="/login">Get started</Link>;
 }
 
 export function PdfButton({ childId }: { childId: string }) {

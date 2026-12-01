@@ -38,8 +38,8 @@ const more = [
   { href: "/architect", label: "Curriculum Architect", icon: BookOpen },
   { href: "/coach", label: "Parent Coach", icon: MessageCircle },
   { href: "/library", label: "Lesson library", icon: BookOpen },
-  { href: "/kit", label: "Starter kit" },
-  { href: "/waitlist", label: "Waitlist" },
+  { href: "/kit", label: "Texas Starter Kit" },
+  { href: "/waitlist", label: "HomeBase Academy" },
   { href: "/onboarding", label: "Add a child" },
   { href: "/privacy", label: "Privacy" },
 ];
@@ -129,7 +129,7 @@ export function Shell({
             <DialogContent className="top-auto bottom-0 left-0 max-h-[80dvh] max-w-none translate-x-0 translate-y-0 overflow-y-auto rounded-t-3xl rounded-b-none sm:max-w-none">
               <DialogHeader>
                 <DialogTitle className="font-heading text-2xl">More in the house</DialogTitle>
-                <DialogDescription>Worship, planning help, the sample library, and the front porch.</DialogDescription>
+                <DialogDescription>Worship, the Architect, the Coach, the lesson library, and the Starter Kit.</DialogDescription>
               </DialogHeader>
               <div className="grid gap-2 pb-4">
                 {more.map((item) => (

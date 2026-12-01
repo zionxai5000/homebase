@@ -1,8 +1,9 @@
 import { LESSONS } from "@/lib/catalog";
+import type { HouseFacts } from "@/lib/house-facts";
 import { pickPlan, type PlanDraft } from "@/lib/plan";
 import type { Child } from "@/lib/types";
 
-export type LlmMode = "demo" | "live";
+export type LlmMode = "built-in" | "live";
 
 export function llmConfigured() {
   return Boolean(process.env.LLM_API_KEY);
@@ -17,180 +18,150 @@ export async function completeChat(messages: ChatMessage[]): Promise<string> {
   const model = process.env.LLM_MODEL || "gpt-4o-mini";
   const response = await fetch(`${base}/chat/completions`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model,
-      temperature: 0.4,
-      messages,
-    }),
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model, temperature: 0.4, messages }),
     signal: AbortSignal.timeout(20000),
   });
-  if (!response.ok) {
-    throw new Error(`Model request failed (${response.status})`);
-  }
-  const data = (await response.json()) as {
-    choices?: { message?: { content?: string } }[];
-  };
+  if (!response.ok) throw new Error(`Model request failed (${response.status})`);
+  const data = (await response.json()) as { choices?: { message?: { content?: string } }[] };
   const text = data.choices?.[0]?.message?.content?.trim();
   if (!text) throw new Error("The model returned an empty reply.");
   return text;
 }
 
-function catalogLines() {
-  return LESSONS.map(
-    (lesson) =>
-      `${lesson.id} | ${lesson.grade} | ${lesson.subject} | ${lesson.minutes} min | ${lesson.approaches.join(",")} | ${lesson.title}`,
-  ).join("\n");
+function shelf() {
+  return LESSONS.map((lesson) => ({
+    id: lesson.id,
+    title: lesson.title,
+    grade: lesson.grade,
+    approaches: lesson.approaches,
+    subject: lesson.subject,
+    minutes: lesson.minutes,
+  }));
 }
 
+/** The Architect. Deterministic and local: the same child and focus give the same week. */
 export async function draftWeek(
   child: Child,
   focusNote: string,
 ): Promise<{ draft: PlanDraft; mode: LlmMode; detail: string }> {
-  const fallback = () => {
-    const draft = pickPlan(
-      child,
-      LESSONS.map((lesson) => ({
-        id: lesson.id,
-        title: lesson.title,
-        grade: lesson.grade,
-        approaches: lesson.approaches,
-        subject: lesson.subject,
-      })),
-      focusNote,
-    );
-    return {
-      draft,
-      mode: "demo" as const,
-      detail: llmConfigured()
-        ? "The model did not return a plan we could use, so this is the built-in draft."
-        : "Demo mode. No model key is set, so this draft was built on the server from the sample library.",
-    };
+  const draft = pickPlan(child, shelf(), focusNote);
+  return {
+    draft,
+    mode: "built-in",
+    detail: `Built from the HomeBase shelf of ${LESSONS.length} lessons for ${child.grade || `age ${child.age}`}.`,
   };
-
-  if (!llmConfigured()) return fallback();
-
-  try {
-    const raw = await completeChat([
-      {
-        role: "system",
-        content: [
-          "You are the Curriculum Architect for HomeBase, a faith-and-family homeschool helper.",
-          "Parents are the teachers. Speak in warm, plain sentences. No hype. No exclamation marks.",
-          "Use only lesson IDs from the catalog. Do not invent lessons.",
-          "Return JSON only, no markdown, in this shape:",
-          '{"note":"one short paragraph for the parent","days":[{"lessonId":"ID","dayIndex":0,"why":"one sentence"}]}',
-          "dayIndex is 0 Monday through 4 Friday. Choose 2 or 3 days, not five.",
-          "The sample library is not an accredited, AP, or IB course.",
-          `Catalog:\n${catalogLines()}`,
-        ].join("\n"),
-      },
-      {
-        role: "user",
-        content: `A child, age ${child.age}, ${child.grade}. Learning style: ${child.learningStyle}. Approach: ${child.approach}. Do not invent or use a name.`,
-      },
-    ]);
-    const parsed = parseDraft(raw);
-    if (!parsed) return fallback();
-    return {
-      draft: parsed,
-      mode: "live",
-      detail: `Drafted with ${process.env.LLM_MODEL || "gpt-4o-mini"}. You can still change it before it goes on the plan.`,
-    };
-  } catch {
-    return fallback();
-  }
 }
 
-function parseDraft(raw: string): PlanDraft | null {
-  const start = raw.indexOf("{");
-  const end = raw.lastIndexOf("}");
-  if (start < 0 || end < start) return null;
-  try {
-    const value = JSON.parse(raw.slice(start, end + 1)) as {
-      note?: string;
-      days?: { lessonId?: string; dayIndex?: number; why?: string }[];
-    };
-    const ids = new Set(LESSONS.map((lesson) => lesson.id));
-    const days = (value.days ?? [])
-      .filter((day) => day.lessonId && ids.has(day.lessonId))
-      .slice(0, 4)
-      .map((day) => ({
-        lessonId: day.lessonId as string,
-        dayIndex: Math.max(0, Math.min(4, Number(day.dayIndex) || 0)),
-        why: String(day.why || "Chosen for this child.").slice(0, 280),
-      }));
-    if (!days.length) return null;
-    return {
-      note: String(value.note || "Here is a short week from the sample library.").slice(0, 600),
-      days,
-    };
-  } catch {
-    return null;
-  }
+const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+
+function list(items: string[]) {
+  if (items.length <= 1) return items.join("");
+  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
-export function cannedCoach(message: string, ctx: { parentName: string; childLines: string; openLessons: string[] }): string {
-  const first = ctx.parentName.split(" ")[0] || "Friend";
+function nextOpen(facts: HouseFacts) {
+  const todayIndex = facts.today === 0 || facts.today === 6 ? 0 : facts.today - 1;
+  for (const child of facts.children) {
+    const item = [...child.open].sort((a, b) => Math.abs(a.day - todayIndex) - Math.abs(b.day - todayIndex))[0];
+    if (item) return { child, item };
+  }
+  return null;
+}
+
+/** The Parent Coach, answering from this house's own plan and record. */
+export function houseCoach(message: string, facts: HouseFacts): string {
   const text = message.toLowerCase();
-  const open = ctx.openLessons[0];
-  if (/record|attendance|texas|legal|transcript|file with/.test(text)) {
-    return `${first}, the pages in Records are a parent copy. They are not sent to the state. A Texas homeschool, under the Leeper decision, is a private school with a real written curriculum in reading, spelling, grammar, mathematics, and good citizenship. Mark the days you actually teach, and keep a sample of the work. This is not legal advice, and this prototype is not a filing system.`;
+  const kids = facts.children;
+  const you = facts.first;
+  if (!kids.length) {
+    return `${you}, the house is ready but no child is in it yet. Add a profile from Children, then open the Architect. It will lay out a full week across reading, spelling, grammar, mathematics, and good citizenship from the HomeBase shelf.`;
   }
-  if (/pod|lonely|friend|alone|dallas/.test(text)) {
-    return `${first}, a pod is a small group, about 5 to 20, so the week is not only the kitchen table. In this prototype the Dallas cards are samples. You can send a join note, and it stays on this server. Nobody is notified. If the children are worn thin, a shorter day at home is still a faithful day.`;
+  const named = kids.find((child) => text.includes(child.first.toLowerCase()));
+  const focus = named ? [named] : kids;
+
+  if (/record|attendance|texas|legal|law|leeper|transcript|tea|portfolio|prove|state/.test(text)) {
+    const lines = focus.map((child) => {
+      const thin = child.thinSubjects.length ? ` Light so far: ${list(child.thinSubjects.map((s) => s.toLowerCase()))}.` : " Every Texas subject has time logged.";
+      return `${child.first}: ${child.presentDays} school day${child.presentDays === 1 ? "" : "s"} marked present, ${child.portfolio} portfolio piece${child.portfolio === 1 ? "" : "s"}, ${child.reading.length} book${child.reading.length === 1 ? "" : "s"} on the reading list.${thin}`;
+    });
+    return [
+      `${you}, here is where the record stands.`,
+      ...lines,
+      "In Texas a homeschool is a private school when it is run in a bona fide way with a written curriculum covering reading, spelling, grammar, mathematics, and good citizenship (Texas Education Agency v. Leeper, 1994). Families do not file with the state, so this record is yours to keep. Records prints all of it, and the PDF is ready any time.",
+    ].join("\n\n");
   }
-  if (/quiz|fraction|math|sit|won't|wont|worksheet/.test(text)) {
-    return `${first}, if the worksheet is winning the argument, shrink the lesson. Build or talk for ten minutes, then one problem, then stop while the child is still willing. ${open ? `Still open in this house: ${open}.` : "Look at the plan and pick the smallest open thing."} You do not have to finish the page for the day to count.`;
+
+  if (/pod|lonely|friend|alone|group|co-?op|other families/.test(text)) {
+    return facts.circles
+      ? `${you}, you have ${facts.circles} pod${facts.circles === 1 ? "" : "s"} in Pods. Open one to copy its invite link, add families who say yes, and print the roster for the first gathering. Five to twenty children is a good size; one shared morning a week is plenty to start.`
+      : `${you}, start a pod from Pods: name it, pick a day and a place, and HomeBase makes an invite link you can text to families you already know from church or the park. They open it on their own phone and join. Five to twenty children is a good size; one shared morning a week is plenty to start.`;
   }
-  if (/faith|bible|worship|proverb|character/.test(text)) {
-    return `${first}, the worship card is short on purpose. Read the verse, say what it has to do with today's lesson, and stop. Wisdom in HomeBase sits inside the work, like an honest count or a fair share. It is not a second curriculum to feel guilty about.`;
+
+  if (/read|book|library|chapter/.test(text) && !/reading lesson/.test(text)) {
+    const lines = focus.map((child) => {
+      const now = child.reading.filter((book) => book.status === "reading").map((book) => book.title);
+      const done = child.reading.filter((book) => book.status === "finished").length;
+      return now.length
+        ? `${child.first} is reading ${list(now)}${done ? `, with ${done} finished` : ""}.`
+        : `${child.first} has nothing marked as reading right now${done ? ` (${done} finished)` : ""}.`;
+    });
+    return `${you}, ${lines.join(" ")} Twenty minutes of read-aloud counts toward reading in the record. Add each book on the Records page so it prints with the year.`;
   }
-  if (/plan|week|architect|behind|overwhelmed|too much/.test(text)) {
-    return `${first}, plan three lessons, not five full days. Leave Tuesday or Friday lighter. ${ctx.childLines} ${open ? `The first open item is ${open}.` : "If the plan is empty, the Curriculum Architect can draft one from the sample shelf."} You may ignore the draft.`;
+
+  if (/quiz|math|fraction|won't|wont|worksheet|stuck|hard|cry|fight|attention|focus/.test(text)) {
+    const open = nextOpen(facts);
+    const lesson = open ? `Next up is “${open.item.title}” for ${open.child.first}.` : "";
+    return `${you}, when a lesson turns into a standoff, make it smaller. Do the first teaching step with real objects, one worksheet item, then stop while the child is still willing, and mark what was done. ${lesson} A lesson finished over two short sittings still counts, and the quiz can wait for tomorrow.`;
   }
-  return `${first}, start with one child and one lesson. ${ctx.childLines} ${open ? `Still open: ${open}.` : "Nothing is marked open, so a read-aloud or a walk can be the day."} I am a helper in a prototype, not the teacher of record. You decide what happens next.`;
+
+  if (/faith|bible|verse|worship|devotion|character|wisdom/.test(text)) {
+    return `${you}, each lesson carries its own wisdom card, and Worship holds a short verse for each day. Read the verse, ask how it touches today’s lesson, and move on. Two minutes is enough; the point is that character sits inside the work, not beside it.`;
+  }
+
+  {
+    const lines = focus.map((child) => {
+      const next = child.open[0];
+      return next
+        ? `${child.first} has ${child.taught} of ${child.planned} lessons taught; next is “${next.title}” (${next.subject}, ${DAYS[next.day] ?? "this week"}).`
+        : child.planned
+          ? `${child.first} has finished all ${child.planned} lessons on this week’s plan.`
+          : `${child.first} has no plan this week yet. The Architect will draft one in a moment.`;
+    });
+    const behind = focus.filter((child) => child.open.length > 3);
+    const advice = behind.length
+      ? `If the week feels heavy, move ${behind.map((child) => child.first).join(" and ")}’s Friday lesson to next week and keep the rest.`
+      : "Take one child at a time, starting with whoever is ready.";
+    return `${you}, ${lines.join(" ")} ${advice}`;
+  }
 }
 
 export async function coachReply(
   message: string,
-  ctx: { parentName: string; childLines: string; openLessons: string[]; history: { role: string; body: string }[] },
+  facts: HouseFacts,
 ): Promise<{ text: string; mode: LlmMode; detail: string }> {
-  const canned = () => ({
-    text: cannedCoach(message, ctx),
-    mode: "demo" as const,
-    detail: llmConfigured()
-      ? "The model did not answer, so this reply is the built-in one."
-      : "Demo mode. No model key is set.",
-  });
-  if (!llmConfigured()) return canned();
+  const local = () => ({ text: houseCoach(message, facts), mode: "built-in" as const, detail: "" });
+  if (!llmConfigured()) return local();
   try {
-    const hidden = [ctx.parentName, ...ctx.childLines.split(/[.,]/).map((part) => part.trim())]
-      .filter((part) => part.length > 2);
-    const redacted = hidden.reduce((text, name) => text.split(name).join("a child"), message);
+    const summary = facts.children
+      .map((child, index) => `Child ${index + 1}: age ${child.age}, ${child.grade}, ${child.taught}/${child.planned} lessons taught this week, thin subjects: ${child.thinSubjects.join(", ") || "none"}.`)
+      .join("\n");
+    const names = [facts.parentName, ...facts.children.map((child) => child.name), ...facts.children.map((child) => child.first)];
+    const redacted = names.filter((name) => name.length > 2).reduce((text, name) => text.split(name).join("my child"), message);
     const text = await completeChat([
       {
         role: "system",
         content: [
-          "You are the Parent Coach inside HomeBase, a faith-and-family homeschool prototype.",
-          "The parent is the teacher. You assist. You are not a certified teacher, pastor, lawyer, or doctor.",
-          "Warm, plain, short. Under 160 words. No hype, no slogans, no exclamation marks.",
-          "Texas note you may use: homeschools are treated as private schools; a bona fide program includes a written curriculum in reading, spelling, grammar, mathematics, and good citizenship (Leeper). Families do not file these prototype pages with the state. Say it is not legal advice.",
-          "HomeBase Academy is not open. Do not promise accreditation, AP, IB, or TEFA money.",
-          "You have not been told anyone's name. Do not ask for names or repeat a name.",
+          "You are the Parent Coach inside HomeBase, a faith-and-family homeschool app. The parent is the teacher; you help.",
+          "Warm, plain, short. Under 160 words. No hype, no exclamation marks. Do not use names.",
+          "Texas: a homeschool is a private school with a bona fide written curriculum in reading, spelling, grammar, mathematics, and good citizenship (Leeper). Families do not file with the state.",
+          `House summary:\n${summary}`,
         ].join("\n"),
       },
       { role: "user", content: redacted },
     ]);
-    return {
-      text,
-      mode: "live",
-      detail: `Answered with ${process.env.LLM_MODEL || "gpt-4o-mini"}.`,
-    };
+    return { text, mode: "live", detail: "" };
   } catch {
-    return canned();
+    return local();
   }
 }

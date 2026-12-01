@@ -17,7 +17,7 @@ export const APPROACHES = [
   {
     id: "ap-ib",
     label: "AP/IB track",
-    detail: "Aiming toward a harder course later. This sample library is not an AP or IB course.",
+    detail: "More reading, more writing, and arguments to weigh, building toward advanced courses in high school.",
   },
 ] as const;
 

@@ -15,7 +15,7 @@ export default async function PlansPage() {
       <PageHeader
         eyebrow={`Week of ${house.focusLabel}`}
         title="The week, child by child"
-        lede="Three lessons is a full week. Empty days are on purpose."
+        lede="Monday through Friday for every child. Open a lesson to teach it, or rebuild a week with the Curriculum Architect."
       />
       {house.cards.length === 0 ? (
         <p>
@@ -27,7 +27,7 @@ export default async function PlansPage() {
             <article key={card.child.id} className="rounded-3xl bg-white p-5 ring-1 ring-[#e6dccb]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-heading text-2xl">
-                  <Link href={`/child/${card.child.id}`} className="hover:underline">
+                  <Link href={`/week?child=${card.child.id}`} className="hover:underline">
                     {card.child.name}
                   </Link>
                 </h2>

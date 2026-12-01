@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { PortfolioForm } from "@/components/simple-forms";
-import { PageHeader, SampleNote } from "@/components/bits";
+import { PortfolioForm, ReadingForm } from "@/components/simple-forms";
+import { PageHeader } from "@/components/bits";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { setProgress, toggleAttendance } from "@/app/actions";
+import { addSubjectLog, setProgress, setReadingStatus, toggleAttendance } from "@/app/actions";
 import { requireFamily } from "@/lib/auth";
 import { EXTRA_SUBJECTS, RECORD_SUBJECTS, progressLabel } from "@/lib/labels";
 import {
@@ -12,9 +12,10 @@ import {
   listChildren,
   listPortfolio,
   listProgress,
+  listReading,
   listSubjectLogs,
 } from "@/lib/queries";
-import { formatShort } from "@/lib/time";
+import { chicagoISO, formatShort } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { STATIC_SITE } from "@/lib/static-site";
 import { PdfButton, UploadImage } from "@/components/static-slots";
@@ -48,16 +49,16 @@ export default async function RecordsPage({
   const subjects = [...new Set<string>([...RECORD_SUBJECTS, ...EXTRA_SUBJECTS, ...logs.map((log) => log.subject)])];
   const portfolio = listPortfolio(child.id);
   const present = attendance.filter((day) => day.present).length;
+  const reading = listReading(child.id);
+  const today = chicagoISO();
+  const statusLabel: Record<string, string> = { reading: "Reading now", finished: "Finished", "read-aloud": "Read aloud" };
   return (
     <>
       <PageHeader
         eyebrow="Texas homeschool record"
         title={`Records for ${child.name}`}
-        lede="A parent copy of attendance, subjects, and work. Texas families are not asked to file these pages with the state. This is not legal advice."
+        lede="Attendance, the five Texas subjects, a reading list, and a portfolio, kept as you teach. Print it or download the PDF any time."
       />
-      <SampleNote>
-        The five areas named in the Leeper decision are reading, spelling, grammar, mathematics, and good citizenship. Science, history, and writing are kept here too.
-      </SampleNote>
       <div className="mt-4 flex flex-wrap gap-2">
         {children.map((item) => (
           <Link
@@ -87,7 +88,7 @@ export default async function RecordsPage({
       <section className="mt-8">
         <h2 className="font-heading text-2xl">Attendance</h2>
         <p className="text-sm text-[#3E5246]">
-          {present} of {attendance.length} recorded school days marked present. Tap a day to change it.
+          {present} of {attendance.length} recorded school {attendance.length === 1 ? "day" : "days"} marked present. Tap a day to change it.
         </p>
         {attendance.length === 0 ? (
           <p className="mt-3 text-[#3E5246]">No days yet. Teaching a lesson on a weekday marks that day present.</p>
@@ -113,6 +114,19 @@ export default async function RecordsPage({
             ))}
           </div>
         )}
+        <form action={toggleAttendance} className="mt-4 flex flex-wrap items-end gap-2">
+          <input type="hidden" name="childId" value={child.id} />
+          <input type="hidden" name="present" value="1" />
+          <label className="grid gap-1 text-sm">
+            <span className="font-semibold">School day</span>
+            <input type="date" name="day" defaultValue={today} max={today} className="h-11 rounded-lg border border-[#e6dccb] bg-white px-3" />
+          </label>
+          <label className="grid gap-1 text-sm">
+            <span className="font-semibold">Note</span>
+            <input name="note" placeholder="Field trip, co-op day…" className="h-11 rounded-lg border border-[#e6dccb] bg-white px-3" />
+          </label>
+          <button type="submit" className="h-11 rounded-lg bg-[#0C7C37] px-4 text-sm font-semibold text-white">Mark present</button>
+        </form>
         <ul className="mt-3 grid gap-1 text-sm text-[#3E5246]">
           {attendance.filter((day) => day.note).map((day) => (
             <li key={`${day.id}-note`}>
@@ -123,6 +137,31 @@ export default async function RecordsPage({
       </section>
       <section className="mt-8">
         <h2 className="font-heading text-2xl">Subjects covered</h2>
+        <p className="text-sm text-[#3E5246]">Lessons log their minutes when you mark them taught. Add your own teaching here too.</p>
+        <form action={addSubjectLog} className="mt-3 flex flex-wrap items-end gap-2 rounded-2xl bg-[#fbf6ee] p-3">
+          <input type="hidden" name="childId" value={child.id} />
+          <label className="grid gap-1 text-sm">
+            <span className="font-semibold">Subject</span>
+            <select name="subject" className="h-11 rounded-lg border border-[#e6dccb] bg-white px-3">
+              {[...RECORD_SUBJECTS, ...EXTRA_SUBJECTS].map((subject) => (
+                <option key={subject} value={subject}>{subject}</option>
+              ))}
+            </select>
+          </label>
+          <label className="grid gap-1 text-sm">
+            <span className="font-semibold">Minutes</span>
+            <input type="number" name="minutes" min={5} max={240} defaultValue={30} className="h-11 w-24 rounded-lg border border-[#e6dccb] bg-white px-3" />
+          </label>
+          <label className="grid gap-1 text-sm">
+            <span className="font-semibold">Day</span>
+            <input type="date" name="day" defaultValue={today} max={today} className="h-11 rounded-lg border border-[#e6dccb] bg-white px-3" />
+          </label>
+          <label className="grid flex-1 gap-1 text-sm">
+            <span className="font-semibold">What you did</span>
+            <input name="note" placeholder="Read-aloud, nature walk, baking fractions" className="h-11 min-w-40 rounded-lg border border-[#e6dccb] bg-white px-3" />
+          </label>
+          <button type="submit" className="h-11 rounded-lg bg-[#0C7C37] px-4 text-sm font-semibold text-white">Log time</button>
+        </form>
         <div className="mt-3 grid gap-3">
           {subjects.map((subject) => {
             const total = minutes.get(subject) ?? 0;
@@ -165,7 +204,7 @@ export default async function RecordsPage({
       <section className="mt-8 grid gap-5 lg:grid-cols-2">
         <div>
           <h2 className="font-heading text-2xl">Portfolio</h2>
-          <p className="text-sm text-[#3E5246]">Photos and notes of work. Sample pieces are labeled. Nothing is shared.</p>
+          <p className="text-sm text-[#3E5246]">Photos and notes of real work, a few each month, so the year tells its own story.</p>
           <ul className="mt-3 grid gap-3">
             {portfolio.length === 0 ? <li className="text-[#3E5246]">No pieces yet.</li> : null}
             {portfolio.map((item) => (
@@ -197,6 +236,47 @@ export default async function RecordsPage({
             <PortfolioForm childId={child.id} />
           </div>
         </div>
+      </section>
+      <section className="mt-8 grid gap-5 lg:grid-cols-2">
+        <div>
+          <h2 className="font-heading text-2xl">Reading list</h2>
+          <p className="text-sm text-[#3E5246]">{reading.filter((book) => book.status !== "reading").length} finished or read aloud · {reading.filter((book) => book.status === "reading").length} in progress</p>
+          <ul className="mt-3 grid gap-2">
+            {reading.length === 0 ? <li className="text-[#3E5246]">No books yet. Add the first one.</li> : null}
+            {reading.map((book) => (
+              <li key={book.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white px-4 py-3 ring-1 ring-[#e6dccb]">
+                <span>
+                  <span className="block font-semibold">{book.title}</span>
+                  <span className="block text-sm text-[#3E5246]">
+                    {book.author || "Author not noted"}
+                    {book.note ? ` · ${book.note}` : ""}
+                  </span>
+                </span>
+                <form action={setReadingStatus} className="flex items-center gap-2">
+                  <input type="hidden" name="id" value={book.id} />
+                  <Badge variant={book.status === "reading" ? "outline" : "secondary"}>{statusLabel[book.status] ?? book.status}</Badge>
+                  {book.status === "reading" ? (
+                    <button type="submit" name="status" value="finished" className="text-sm font-semibold text-[#0C7C37]">
+                      Mark finished
+                    </button>
+                  ) : null}
+                </form>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e6dccb]">
+          <h2 className="font-heading text-2xl">Add a book</h2>
+          <div className="mt-3">
+            <ReadingForm childId={child.id} />
+          </div>
+        </div>
+      </section>
+      <section className="mt-10 rounded-3xl bg-[#fbf6ee] p-5 text-sm leading-relaxed text-[#3E5246]">
+        <h2 className="font-heading text-xl text-[#1c2b22]">What Texas asks of a homeschool</h2>
+        <p className="mt-1">
+          Texas treats a home school as a private school when it is run in a bona fide manner with a written curriculum in reading, spelling, grammar, mathematics, and good citizenship (<em>Texas Education Agency v. Leeper</em>, 1994). There is nothing to file with the state. This record is how you keep your own proof: days taught, subjects covered, books read, and samples of work. HomeBase is not a law firm, and this is not legal advice.
+        </p>
       </section>
     </>
   );

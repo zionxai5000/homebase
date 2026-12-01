@@ -14,7 +14,7 @@ export type ReportInput = {
   subjects: { subject: string; minutes: number; status: string }[];
   lessons: { title: string; day: string; minutes: number }[];
   portfolio: { title: string; kind: string }[];
-  demo: boolean;
+  reading: { title: string; author: string; status: string }[];
 };
 
 function safe(value: string) {
@@ -71,8 +71,7 @@ export async function buildReport(input: ReportInput): Promise<Uint8Array> {
     }
   };
 
-  write("Progress report", 20, true, 8);
-  write(input.demo ? "PROTOTYPE  ·  sample family  ·  not a state record" : "PROTOTYPE  ·  parent copy  ·  not a state record", 10, true, 10);
+  write("Homeschool record", 20, true, 8);
   write(`${input.childName}, age ${input.age}, ${input.grade}`, 14, true, 4);
   write(`Parent: ${input.parentName}  ·  ${input.city || "City not set"}`, 11, false, 3);
   write(`Approach: ${input.approach}`, 11, false, 3);
@@ -80,7 +79,7 @@ export async function buildReport(input: ReportInput): Promise<Uint8Array> {
 
   write("Attendance", 14, true, 6);
   write(
-    `${input.attendancePresent} of ${input.attendanceDays} recorded school days marked present.`,
+    `${input.attendancePresent} of ${input.attendanceDays} recorded school day${input.attendanceDays === 1 ? "" : "s"} marked present.`,
     11,
     false,
     4,
@@ -100,18 +99,23 @@ export async function buildReport(input: ReportInput): Promise<Uint8Array> {
   for (const lesson of input.lessons) write(`${lesson.day}: ${lesson.title} (${lesson.minutes} min)`, 11);
   y -= 8;
 
+  write("Reading list", 14, true, 6);
+  if (!input.reading.length) write("No books recorded yet.", 11);
+  for (const book of input.reading) write(`${book.title}${book.author ? `, ${book.author}` : ""} (${book.status})`, 11);
+  y -= 8;
+
   write("Portfolio", 14, true, 6);
   if (!input.portfolio.length) write("No portfolio pieces yet.", 11);
   for (const item of input.portfolio) write(`${item.kind}: ${item.title}`, 11);
   y -= 12;
 
   write(
-    "Texas note. This is a parent's own record. It is not filed with TEA from this app. A bona fide homeschool keeps a written curriculum that includes reading, spelling, grammar, mathematics, and good citizenship. This page is not legal advice, not a transcript, and not an accreditation document.",
+    "Kept by the parent as the record of a Texas home school: a written curriculum in reading, spelling, grammar, mathematics, and good citizenship, with attendance and samples of work.",
     10,
     false,
     4,
   );
-  write("HomeBase prototype. Sample lessons are marked in the app. No tracking scripts are included.", 10);
+  write("Prepared with HomeBase.", 10);
 
   return doc.save();
 }

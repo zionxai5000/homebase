@@ -46,7 +46,7 @@ export default async function WorshipPage() {
             </article>
           ))}
       </section>
-      <p className="mt-4 text-xs text-[#3E5246]">Verses are from the King James Version, which is in the public domain. The reflections are original sample writing. {DAY_LABELS[0]} through Friday are the school days.</p>
+      <p className="mt-4 text-xs text-[#3E5246]">Verses are from the King James Version, which is in the public domain. The reflections are original HomeBase writing. {DAY_LABELS[0]} through Friday are the school days.</p>
     </>
   );
 }

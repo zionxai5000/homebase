@@ -6,7 +6,7 @@ import type { Button } from "@/components/ui/button";
 
 type ButtonLook = Pick<ComponentProps<typeof Button>, "size" | "variant" | "className">;
 
-export function DemoButton(_props: ButtonLook) {
+export function DemoButton(_props: ButtonLook & { label?: string }) {
   return null;
 }
 export function StartFamilyForm() {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChildAvatar, PageHeader } from "@/components/bits";
+import { PendingInvite } from "@/components/pending-invite";
 import { ChildForm } from "@/components/simple-forms";
 import { buttonVariants } from "@/components/ui/button";
 import { requireFamily } from "@/lib/auth";
@@ -17,8 +18,9 @@ export default async function OnboardingPage() {
       <PageHeader
         eyebrow="Child profiles"
         title={`Who is learning in ${family.parentName.split(" ")[0]}’s house?`}
-        lede="You make every profile. A child does not get a login. Name, age or grade, how they learn, and the approach you want to try."
+        lede="Name, age or grade, how they learn, and the approach you want. HomeBase plans their first week the moment you add them."
       />
+      <PendingInvite />
       {children.length ? (
         <ul className="mb-6 grid gap-3">
           {children.map((child, index) => (
@@ -34,7 +36,7 @@ export default async function OnboardingPage() {
           ))}
         </ul>
       ) : (
-        <p className="mb-6 text-[#3E5246]">No children yet. One is enough to begin.</p>
+        <p className="mb-6 text-[#3E5246]">Add your first child to begin.</p>
       )}
       <ChildForm />
       {children.length ? (

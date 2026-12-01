@@ -5,30 +5,34 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { STATIC_SITE } from "@/lib/static-site";
 import { DemoButton } from "@/components/static-slots";
+import { LESSONS } from "@/lib/catalog";
 
 const pillars = [
   {
-    title: "You lead",
-    body: "Parents are the teachers. The app keeps the plan, the lesson, and the record within reach.",
+    title: "You teach. HomeBase holds the rest.",
+    body: "Each child’s week, the lesson script, the worksheet, the quiz, and the wisdom that goes with it, in one calm place.",
   },
   {
-    title: "The week is short",
-    body: "Each child has a few lessons, not a pile. A lighter day is still a school day.",
+    title: "A full week in a minute",
+    body: "The Curriculum Architect builds Monday through Friday from your child’s grade, approach, and way of learning.",
   },
   {
-    title: "The record stays home",
-    body: "Attendance, subjects, and a portfolio live with the family. Nothing here is filed with the state.",
+    title: "The Texas record, kept as you go",
+    body: "Attendance, reading, spelling, grammar, mathematics, good citizenship, a reading list, and a portfolio. Print it or save the PDF.",
   },
 ];
 
 const approaches = [
-  ["Montessori", "Hands and real materials."],
-  ["Classical", "Stories, memory, and talk."],
-  ["Project-based", "Make something, then explain it."],
-  ["AP/IB track", "A harder path later. Not in this sample shelf."],
+  ["Montessori", "Hands, real materials, and room to choose."],
+  ["Classical", "Stories, memory, and a conversation that goes deeper."],
+  ["Project-based", "Make something real, then explain it."],
+  ["AP/IB track", "More reading, writing, and argument, aiming at advanced courses later."],
 ];
 
+const subjects = ["Reading", "Spelling", "Grammar", "Mathematics", "Good citizenship"];
+
 export default function HomePage() {
+  const counts = subjects.map((subject) => [subject, LESSONS.filter((lesson) => lesson.subject === subject).length] as const);
   return (
     <MarketingFrame>
       <section className="overflow-hidden rounded-[2rem] bg-[#0C7C37] px-6 py-10 text-white md:px-12 md:py-14">
@@ -36,65 +40,83 @@ export default function HomePage() {
         <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-[#F9B82D]">HomeBase · Learn. Grow. Thrive.</p>
         <h1 className="mt-3 max-w-xl font-heading text-5xl leading-[1.02] md:text-6xl">Welcome home.</h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/90">
-          A calm place for parents who teach. Plan the week, sit down for the lesson, and keep a simple record of what your children learned.
+          The homeschool app for parents who teach. Plan the week, sit down for the lesson, grow character along the way, and keep the Texas record without a binder.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link href="/login" className={cn(buttonVariants({ size: "lg", variant: "secondary" }))}>
+            Create your house
+          </Link>
           {STATIC_SITE ? (
-            <DemoButton size="lg" variant="secondary" />
+            <DemoButton
+              size="lg"
+              variant="outline"
+              className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
+            />
           ) : (
             <form action="/api/auth/demo" method="post">
-              <Button type="submit" size="lg" variant="secondary">
-                Open the sample house
+              <Button
+                type="submit"
+                size="lg"
+                variant="outline"
+                className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
+              >
+                Take the tour
               </Button>
             </form>
           )}
-          <Link href="/login" className={cn(buttonVariants({ size: "lg", variant: "outline" }), "border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white")}>
-            Start a family
-          </Link>
         </div>
-        <p className="mt-4 max-w-lg text-sm text-white/75">
-          The Hale family is made up. Sign-in does not send email. HomeBase Academy is not open.
-        </p>
+        <p className="mt-4 max-w-lg text-sm text-white/75">Free to use. Your house is saved on your device. No ads.</p>
       </section>
 
       <section className="mt-8 grid gap-4 md:grid-cols-3">
         {pillars.map((pillar) => (
           <article key={pillar.title} className="rounded-3xl bg-white p-5 ring-1 ring-[#e6dccb]">
-            <h2 className="font-heading text-2xl">{pillar.title}</h2>
+            <h2 className="font-heading text-2xl leading-tight">{pillar.title}</h2>
             <p className="mt-2 text-[#3E5246]">{pillar.body}</p>
           </article>
         ))}
       </section>
 
-      <section className="mt-10 grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+      <section className="mt-10 grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-center">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0C7C37]">The whole house</p>
-          <h2 className="mt-2 font-heading text-3xl md:text-4xl">Every child, one quiet screen.</h2>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0C7C37]">The lesson shelf</p>
+          <h2 className="mt-2 font-heading text-3xl md:text-4xl">{LESSONS.length} lessons, ready to teach.</h2>
           <p className="mt-3 text-[#3E5246]">
-            Isolated homeschool days are real. HomeBase gathers a family of 5 to 20 into a pod when you want company, and leaves you at the table when you do not. The sample pods are around Dallas. They are not real gatherings.
+            Every lesson is written by HomeBase for a parent at the table: what to gather, a step-by-step script, a worksheet, a short quiz, and a wisdom card with a verse. Kindergarten through grade 8.
           </p>
           <p className="mt-3 text-[#3E5246]">
-            Wisdom sits inside the lesson: an honest count, a fair share, a thank-you that actually gets written.
+            Wisdom sits inside the work: an honest count, a fair share, a thank-you that actually gets written.
           </p>
         </div>
         <div className="rounded-3xl bg-white p-5 ring-1 ring-[#e6dccb]">
-          <p className="text-sm font-semibold text-[#3E5246]">Sample house · today</p>
-          {[
-            ["Ruth", "6 · Kindergarten", "Fair shares on Monday", "#EF5DA8"],
-            ["Caleb", "9 · Grade 3", "Fraction quiz still open", "#2BA9E0"],
-            ["Miriam", "13 · Grade 7", "Citizenship talk on Tuesday", "#9B5DE5"],
-          ].map(([name, meta, next, color]) => (
-            <div key={name} className="mt-3 flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-full font-bold text-white" style={{ background: color }}>
-                {name.slice(0, 1)}
-              </span>
-              <span>
-                <span className="block font-semibold">{name}</span>
-                <span className="block text-sm text-[#3E5246]">{meta} · {next}</span>
-              </span>
-            </div>
-          ))}
+          <p className="text-sm font-semibold text-[#3E5246]">The five Texas subjects</p>
+          <ul className="mt-3 grid gap-2">
+            {counts.map(([subject, count]) => (
+              <li key={subject} className="flex items-center justify-between rounded-2xl bg-[#fbf6ee] px-4 py-3">
+                <span className="font-semibold">{subject}</span>
+                <span className="text-sm text-[#3E5246]">{count} lessons</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-[#3E5246]">Plus science, history, and writing.</p>
         </div>
+      </section>
+
+      <section className="mt-10 grid gap-4 md:grid-cols-2">
+        <article className="rounded-3xl bg-[#fff4d6] p-6">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8a6410]">Pods</p>
+          <h2 className="mt-2 font-heading text-3xl">Not only the kitchen table.</h2>
+          <p className="mt-2 text-[#3E5246]">
+            Start a pod of 5 to 20 children with families you already know. HomeBase writes the invite link, keeps the roster, and prints it for the first morning.
+          </p>
+        </article>
+        <article className="rounded-3xl bg-white p-6 ring-1 ring-[#e6dccb]">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0C7C37]">Parent Coach</p>
+          <h2 className="mt-2 font-heading text-3xl">Help that knows your week.</h2>
+          <p className="mt-2 text-[#3E5246]">
+            Ask what to teach next, whether the record is in shape, or what to do when a lesson stalls. The coach answers from your own house.
+          </p>
+        </article>
       </section>
 
       <section className="mt-10">
@@ -109,20 +131,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mt-10 grid gap-4 rounded-[2rem] bg-white p-6 ring-1 ring-[#e6dccb] md:grid-cols-2 md:p-8">
+      <section className="mt-10 grid gap-4 rounded-[2rem] bg-white p-6 ring-1 ring-[#e6dccb] md:grid-cols-[1.2fr_0.8fr] md:p-8">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0C7C37]">Texas starter kit</p>
-          <h2 className="mt-2 font-heading text-3xl">$29, when the door opens.</h2>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0C7C37]">Texas Starter Kit · $29</p>
+          <h2 className="mt-2 font-heading text-3xl">Everything for your first year, printed and ready.</h2>
           <p className="mt-2 text-[#3E5246]">
-            A checklist, two sample weeks, record pages, and four wisdom cards. Checkout is not turned on.
+            98 printable pages: a 36-week, five-subject year planner, two complete teachable weeks, a Good Citizenship unit, attendance and subject logs, portfolio pages, and 24 wisdom cards. One purchase, yours to keep.
           </p>
         </div>
         <div className="flex flex-col justify-end gap-3">
-          <Button disabled className="w-full">
-            Stripe checkout · coming soon
-          </Button>
-          <Link href="/waitlist" className={cn(buttonVariants({ variant: "outline" }), "w-full")}>
-            Join the waitlist
+          <Link href="/kit" className={cn(buttonVariants(), "w-full")}>
+            See what’s inside
           </Link>
         </div>
       </section>

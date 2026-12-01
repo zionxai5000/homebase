@@ -53,17 +53,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <div className="no-print border-b border-[#e6d3a1] bg-[#fff4d6] px-4 py-2 text-center text-sm text-[#1c2b22]">
-          Prototype · sample family and sample lessons · not a school, and not a state record.{" "}
-          <a className="font-semibold underline underline-offset-2" href={withBase(STATIC_SITE ? "/privacy/" : "/privacy")}>
-            Privacy
-          </a>
-        </div>
         <SwRegister />
         {children}
         {STATIC_SITE ? (
           <footer className="no-print mt-auto border-t border-[#e6dccb] px-4 py-3 text-center text-xs text-[#3E5246]">
-            Your house is saved only in this browser, on this device. Nothing is sent to HomeBase or anyone else.
+            Your house is saved in this browser, on this device.{" "}
+            <a className="font-semibold underline underline-offset-2" href={withBase("/privacy/")}>
+              Privacy
+            </a>
             {BUILD_STAMP ? <> · Last updated {BUILD_STAMP}</> : null}
           </footer>
         ) : null}

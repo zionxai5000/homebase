@@ -1,5 +1,5 @@
 // Browser replacement for lib/auth.ts. The "session" is the family id in this browser's localStorage.
-import { dbReady, one, run } from "@/lib/db";
+import { dbReady, flushDb, one, run } from "@/lib/db";
 import { familyById } from "@/lib/queries";
 import { StaticRedirect } from "@/lib/static-runtime/bridge";
 import type { Family } from "@/lib/types";
@@ -46,10 +46,11 @@ export async function createLocalFamily(parentName: string, city: string): Promi
     id,
     email,
     (parentName || "Parent").slice(0, 80),
-    (city || "Dallas, Texas").slice(0, 80),
+    (city || "Texas").slice(0, 80),
     new Date().toISOString(),
     `device:${id}`,
   );
+  await flushDb();
   const family = familyById(id);
   if (!family) throw new Error("Could not open this house.");
   return family;

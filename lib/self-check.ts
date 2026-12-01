@@ -40,8 +40,8 @@ export function selfCheck(): string[] {
     shelf,
     "fractions",
   );
-  if (fractions.days[0]?.lessonId !== "MATH-G3-U2-L04") {
-    errors.push(`Fractions focus picked ${fractions.days[0]?.lessonId ?? "nothing"}.`);
+  if (!fractions.days.some((day) => day.lessonId === "MATH-G3-U2-L04")) {
+    errors.push("Fractions focus did not include the grade 3 fractions lesson.");
   }
 
   const classical = pickPlan(
@@ -61,6 +61,13 @@ export function selfCheck(): string[] {
   if (classical.days.some((day) => day.dayIndex < 0 || day.dayIndex > 4)) {
     errors.push("Plan day is outside Monday–Friday.");
   }
-  if (new Set(LESSONS.map((lesson) => lesson.id)).size !== 8) errors.push("Expected 8 sample lessons.");
+  const ids = new Set(LESSONS.map((lesson) => lesson.id));
+  if (ids.size !== LESSONS.length) errors.push("Two lessons share an id.");
+  if (ids.size < 40) errors.push("Expected the full shelf of lessons.");
+  for (const lesson of LESSONS) {
+    if (lesson.quiz.some((question) => question.answer < 0 || question.answer >= question.choices.length)) {
+      errors.push(`Quiz answer out of range in ${lesson.id}.`);
+    }
+  }
   return errors;
 }

@@ -1,13 +1,13 @@
 "use client";
 
-export function PrintButton() {
+export function PrintButton({ label = "Print" }: { label?: string }) {
   return (
     <button
       type="button"
-      className="rounded-full bg-[#0C7C37] px-4 py-2 text-sm font-semibold text-white"
+      className="rounded-full bg-[#0C7C37] px-4 py-2 text-sm font-semibold text-white print:hidden"
       onClick={() => window.print()}
     >
-      Use the browser print dialog
+      {label}
     </button>
   );
 }

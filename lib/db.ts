@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { seedDatabase } from "@/lib/seed";
+import { migrateHouse, seedDatabase } from "@/lib/seed";
 
 export const SEED_VERSION = "5";
 
@@ -160,6 +160,45 @@ CREATE TABLE IF NOT EXISTS coach_messages (
   body TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS reading_log (
+  id TEXT PRIMARY KEY,
+  child_id TEXT NOT NULL REFERENCES children(id),
+  title TEXT NOT NULL,
+  author TEXT NOT NULL,
+  status TEXT NOT NULL,
+  note TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS pod_circles (
+  id TEXT PRIMARY KEY,
+  family_id TEXT NOT NULL REFERENCES families(id),
+  role TEXT NOT NULL,
+  name TEXT NOT NULL,
+  area TEXT NOT NULL,
+  ages TEXT NOT NULL,
+  days TEXT NOT NULL,
+  meeting TEXT NOT NULL,
+  capacity INTEGER NOT NULL,
+  approach TEXT NOT NULL,
+  about TEXT NOT NULL,
+  host_name TEXT NOT NULL,
+  contact TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS pod_circle_members (
+  id TEXT PRIMARY KEY,
+  circle_id TEXT NOT NULL REFERENCES pod_circles(id),
+  family_name TEXT NOT NULL,
+  children TEXT NOT NULL,
+  note TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS kit_interest (
+  id TEXT PRIMARY KEY,
+  kit TEXT NOT NULL,
+  email TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
 `;
 
 const globalForDb = globalThis as unknown as { homebaseDb?: SqliteDb };
@@ -186,7 +225,10 @@ function createDb(): SqliteDb {
     const existing = openFile(file);
     existing.exec(SCHEMA);
     const row = existing.prepare("SELECT value FROM meta WHERE key = ?").get("seed");
-    if (row?.value === SEED_VERSION) return existing;
+    if (row?.value === SEED_VERSION) {
+      migrateHouse(existing);
+      return existing;
+    }
     existing.close();
     fs.rmSync(file, { force: true });
     fs.rmSync(`${file}-wal`, { force: true });
@@ -195,6 +237,7 @@ function createDb(): SqliteDb {
   const db = openFile(file);
   db.exec(SCHEMA);
   seedDatabase(db);
+  migrateHouse(db);
   db.prepare("INSERT INTO meta (key, value) VALUES (?, ?)").run("seed", SEED_VERSION);
   return db;
 }

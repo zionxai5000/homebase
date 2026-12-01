@@ -3,10 +3,11 @@ import { PendingButton } from "@/components/pending-button";
 import { Textarea } from "@/components/ui/textarea";
 
 const prompts = [
-  "Caleb will not sit for the fraction page. What should I do?",
-  "What does Texas actually ask me to keep?",
-  "We feel isolated. Are the Dallas pods real?",
-  "How do I use the worship card without adding a second curriculum?",
+  "What should we teach next?",
+  "Is our Texas record in good shape?",
+  "What is everyone reading right now?",
+  "One of mine won’t sit for the worksheet. What do I do?",
+  "How do I start a pod with families we know?",
 ];
 
 export function CoachChat({ initial }: { initial: { id: string; role: string; body: string }[] }) {
@@ -15,7 +16,7 @@ export function CoachChat({ initial }: { initial: { id: string; role: string; bo
       <div className="grid gap-3">
         {initial.length === 0 ? (
           <p className="rounded-2xl bg-white px-4 py-5 text-[#3E5246] ring-1 ring-[#e6dccb]">
-            Ask about a lesson, a record, or a hard morning. The coach talks to you, not to the child.
+            Ask about the week, the record, a reading list, or a hard morning. The coach answers from what is in your house.
           </p>
         ) : (
           initial.map((message) => (

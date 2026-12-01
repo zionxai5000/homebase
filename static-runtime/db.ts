@@ -1,5 +1,5 @@
 // Browser replacement for lib/db.ts. Same API, backed by sql.js and saved in this browser's IndexedDB.
-import { seedDatabase } from "@/lib/seed";
+import { migrateHouse, seedDatabase } from "@/lib/seed";
 import { SCHEMA, SEED_VERSION as SERVER_SEED_VERSION, EXTRA_SCHEMA } from "@/lib/static-runtime/schema";
 import { withBase } from "@/lib/static-site";
 
@@ -156,6 +156,8 @@ export function dbReady(): Promise<void> {
         db.exec("PRAGMA foreign_keys = ON;");
         raw = db;
         wrapped = wrap(db);
+        migrateHouse(wrapped);
+        await flushDb();
         return;
       }
       db = new SQL.Database();
@@ -165,6 +167,7 @@ export function dbReady(): Promise<void> {
       wrapped.exec(SCHEMA);
       wrapped.exec(EXTRA_SCHEMA);
       seedDatabase(wrapped);
+      migrateHouse(wrapped);
       wrapped.prepare("INSERT INTO meta (key, value) VALUES (?, ?)").run("seed", SEED_VERSION);
       await flushDb();
     })();

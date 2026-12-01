@@ -1,3 +1,5 @@
+import { CORE_LESSONS, FIRST_SHELF_STEPS } from "@/lib/lessons";
+
 export type QuizQuestion = {
   prompt: string;
   choices: string[];
@@ -23,6 +25,10 @@ export type Lesson = {
   wisdomTitle: string;
   wisdomBody: string;
   wisdomVerse: string;
+  /** What to gather before the lesson. */
+  materials?: string[];
+  /** The parent's script, step by step. */
+  teach?: string[];
 };
 
 export type Pod = {
@@ -49,8 +55,8 @@ export type Devotion = {
   lessonIds: string[];
 };
 
-/** Original sample lessons. Videos are other teachers' public lessons, used only as the player slot. */
-export const LESSONS: Lesson[] = [
+/** The first HomeBase shelf. The writing is original. Where a video is attached it is optional enrichment, credited to its teacher. */
+const FIRST_SHELF: Lesson[] = [
   {
     id: "READ-K-U1-L03",
     title: "The letter L, like lion",
@@ -385,7 +391,7 @@ export const LESSONS: Lesson[] = [
   {
     id: "CIV-G5-U1-L02",
     title: "Needs, wants, and a faithful house",
-    subject: "Citizenship",
+    subject: "Good citizenship",
     recordSubjects: ["Good citizenship"],
     grade: "Grade 5",
     minutes: 30,
@@ -432,6 +438,11 @@ export const LESSONS: Lesson[] = [
       "Knowing the difference between a need and a want keeps a family from being ruled by the next thing. It also makes room to notice someone else. Good citizenship starts with an honest kitchen table.",
     wisdomVerse: "Better is little with the fear of the Lord than great treasure and trouble therewith. — Proverbs 15:16 (KJV)",
   },
+];
+
+export const LESSONS: Lesson[] = [
+  ...FIRST_SHELF.map((lesson) => ({ ...lesson, ...(FIRST_SHELF_STEPS[lesson.id] ?? {}) })),
+  ...CORE_LESSONS,
 ];
 
 export const PODS: Pod[] = [

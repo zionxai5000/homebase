@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChildAvatar, PageHeader } from "@/components/bits";
+import { PendingInvite } from "@/components/pending-invite";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { requireFamily } from "@/lib/auth";
@@ -21,7 +22,7 @@ export default async function HousePage() {
         <PageHeader
           eyebrow={house.todayLabel}
           title={`${firstName}, the house is quiet.`}
-          lede="Add a child and the week has someone to be planned for. Children never make their own accounts."
+          lede="Add your first child, and HomeBase plans their week right away."
         />
         <Link href="/onboarding" className={cn(buttonVariants())}>
           Add a child
@@ -41,6 +42,7 @@ export default async function HousePage() {
             : `Here is ${house.dayName} for every child, and what is still open.`
         }
       />
+      <PendingInvite />
       {devotion ? (
         <Link href="/worship" className="mb-6 block rounded-3xl bg-[#fff4d6] px-5 py-4">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#8a6410]">Worship & wisdom</p>
@@ -86,7 +88,7 @@ export default async function HousePage() {
             ) : (
               <p className="mt-3 text-sm text-[#085c28]">Last week is clear.</p>
             )}
-            <Link href={`/child/${card.child.id}`} className={cn(buttonVariants({ variant: "outline" }), "mt-4")}>
+            <Link href={`/week?child=${card.child.id}`} className={cn(buttonVariants({ variant: "outline" }), "mt-4")}>
               Open the week
             </Link>
           </article>
